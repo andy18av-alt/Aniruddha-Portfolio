@@ -172,6 +172,7 @@ export default function CaseRoom() {
   const lastReveal = useRef(0);
   const timers = useRef([]);
   const runRef = useRef(0);
+  const pipelineRef = useRef(null);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
@@ -203,6 +204,10 @@ export default function CaseRoom() {
     setStatus('running');
     lastReveal.current = Date.now();
     trackEvent('case_room_run', { case: isCustom ? 'custom' : pick });
+    // On phones the pipeline sits below the picker: bring it into view so the run is seen.
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      window.setTimeout(() => pipelineRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    }
 
     try {
       const res = await fetch('/api/case-room', {
@@ -331,7 +336,7 @@ export default function CaseRoom() {
 
           {/* Pipeline */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-white/10 bg-[#0b0f19] p-5 sm:p-6" aria-live="polite">
+            <div ref={pipelineRef} className="scroll-mt-20 rounded-3xl border border-white/10 bg-[#0b0f19] p-5 sm:p-6" aria-live="polite">
               <div className="flex items-center justify-between gap-3">
                 <div className="text-[10px] uppercase tracking-[0.2em] text-neutral-500">2 · Watch the agents · <span className="font-mono normal-case tracking-normal text-neutral-400">{caseLabel}</span></div>
                 {status === 'done' && (
