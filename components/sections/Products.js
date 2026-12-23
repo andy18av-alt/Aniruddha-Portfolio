@@ -80,8 +80,8 @@ export default function Products() {
           <Reveal delay={0.1} className="lg:col-span-5">
             <p className="text-[14px] leading-relaxed text-neutral-400 max-w-md">
               Selected work at the intersection of product strategy, operational
-              systems and practical AI — each shipped, measured and evaluated
-              on business outcomes.
+              systems and practical AI — each built, demoed and documented
+              around a real business problem.
             </p>
           </Reveal>
         </div>
@@ -331,7 +331,7 @@ export default function Products() {
                   <div className="p-7 lg:p-8 flex-1 flex flex-col">
 
                     <div className="text-[10px] uppercase tracking-[0.22em] text-neutral-500">
-                      Case Study · {String(idx + 2).padStart(2, '0')}
+                      Case Study
                     </div>
 
                     <h3 className="mt-6 font-display text-xl lg:text-2xl tracking-[-0.025em] text-white leading-[1.15]">

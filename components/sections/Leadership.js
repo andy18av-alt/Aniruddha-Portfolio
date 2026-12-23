@@ -9,8 +9,8 @@ export default function Leadership() {
     { value: '13+', label: 'Years Experience', sub: 'Enterprise scale · commerce · AI' },
     { value: '₹80Cr+', label: 'Business Impact', sub: 'Realized across programs' },
     { value: '250+', label: 'bps G2N Improvement', sub: 'Gross‑to‑Net optimization' },
-    { value: 'Millions', label: 'Customers Impacted', sub: 'Trust · CX · Reverse logistics' },
-    { value: 'Enterprise', label: 'AI · Product · Operations', sub: 'Cross‑functional leadership' },
+    { value: '~400K', label: 'Customers a Month', sub: 'Real‑time adjudication at a 2.5‑min SLA' },
+    { value: 'Team of 7', label: 'Direct Reports', sub: '0% attrition vs ~8% benchmark' },
   ];
   return (
     <section id="impact" className="relative py-32 lg:py-40 border-t border-white/5">

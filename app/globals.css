@@ -97,3 +97,9 @@ html, body {
 
 /* Vertical line for timeline */
 .tl-line { background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.18) 10%, rgba(255,255,255,0.18) 90%, transparent); }
+
+/* Hide the floating WhatsApp button while the Ask AI drawer is open,
+   so it doesn't cover the drawer's send button */
+body[data-ai-drawer="open"] .whatsapp-fab {
+  display: none;
+}
