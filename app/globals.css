@@ -15,7 +15,7 @@
 html, body {
   background: #0a0a0a;
   color: #fafafa;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
   font-feature-settings: 'cv11','ss01','ss03';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -27,10 +27,10 @@ html, body {
 
 ::selection { background: rgba(255,255,255,0.18); color: #fff; }
 
-.serif { font-family: 'Instrument Serif', 'New York', Georgia, serif; font-feature-settings: 'liga'; letter-spacing: -0.02em; }
+.serif { font-family: var(--font-instrument-serif), 'Instrument Serif', 'New York', Georgia, serif; font-feature-settings: 'liga'; letter-spacing: -0.02em; }
 
 .font-display {
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font-inter), 'Inter', -apple-system, sans-serif;
   letter-spacing: -0.04em;
   font-feature-settings: 'cv11','ss01';
 }
@@ -102,4 +102,31 @@ html, body {
    so it doesn't cover the drawer's send button */
 body[data-ai-drawer="open"] .whatsapp-fab {
   display: none;
+}
+
+/* ---------- Small interactions ---------- */
+.lift { transition: transform 200ms cubic-bezier(.22,1,.36,1), border-color 200ms ease, background-color 200ms ease; }
+@media (hover: hover) {
+  .lift:hover { transform: translateY(-3px); }
+}
+
+/* Respect visitors who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .lift:hover { transform: none; }
+}
+
+/* ---------- Recruiter brief: print as a clean one-pager ---------- */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .whatsapp-fab, .no-print { display: none !important; }
+  .brief-sheet { background: #fff !important; color: #111 !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+  .brief-sheet * { color: #111 !important; border-color: #ddd !important; background: transparent !important; }
+  .brief-sheet a { text-decoration: none !important; }
 }

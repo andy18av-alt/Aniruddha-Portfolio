@@ -1,7 +1,17 @@
 'use client'
 
-import { Quote } from "lucide-react";
+import { Quote, Award, GraduationCap, Building2, ArrowUpRight } from "lucide-react";
 import { Reveal, Eyebrow } from "./shared";
+
+// Awards and institutions from the documented career facts.
+const PROOF_STRIP = [
+  { icon: Award, title: '2nd Runner-up', sub: 'Be10X AI Generalist Hackathon, July 2026 · EVA' },
+  { icon: Award, title: 'Mission Impossible Award', sub: '' },
+  { icon: Award, title: 'Captain Cool Award', sub: '' },
+  { icon: Building2, title: 'Flipkart', sub: 'July 2015 – July 2026' },
+  { icon: GraduationCap, title: 'IIM Bangalore', sub: 'MBA' },
+  { icon: GraduationCap, title: 'COEP', sub: 'B.Tech, Mechanical Engineering' },
+];
 
 // =============== TESTIMONIALS ===============
 export default function Testimonials() {
@@ -20,7 +30,22 @@ export default function Testimonials() {
           </h2>
         </Reveal>
 
-        <div className="mt-16 grid lg:grid-cols-12 gap-8">
+        {/* Social proof strip */}
+        <Reveal delay={0.08}>
+          <ul className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-white/[0.06] border border-white/[0.06] rounded-2xl overflow-hidden" aria-label="Awards and institutions">
+            {PROOF_STRIP.map(({ icon: Icon, title, sub }) => (
+              <li key={title} className="bg-[#0a0a0a] p-5 flex flex-col gap-3">
+                <Icon className="w-4 h-4 text-neutral-500" strokeWidth={1.5} />
+                <div>
+                  <div className="text-[13px] text-white leading-snug">{title}</div>
+                  {sub && <div className="mt-1 text-[11px] text-neutral-500 leading-snug">{sub}</div>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <div className="mt-8 grid lg:grid-cols-12 gap-8">
           <Reveal className="lg:col-span-7" delay={0.1}>
             <figure className="relative h-full border border-white/10 rounded-2xl p-8 lg:p-12 bg-gradient-to-b from-white/[0.03] to-transparent">
               <Quote className="w-7 h-7 text-neutral-600" />
@@ -39,7 +64,7 @@ export default function Testimonials() {
           <div className="lg:col-span-5 grid gap-5">
             {secondary.map((t, i) => (
               <Reveal key={i} delay={0.15 + i * 0.05}>
-                <figure className="border border-white/8 rounded-2xl p-7 bg-[#0c0c0c] hover:border-white/20 transition-colors">
+                <figure className="lift border border-white/8 rounded-2xl p-7 bg-[#0c0c0c] hover:border-white/20 transition-colors">
                   <Quote className="w-4 h-4 text-neutral-700" />
                   <blockquote className="mt-4 text-[14px] leading-[1.7] text-neutral-300 font-light">
                     {t.quote}
@@ -53,6 +78,17 @@ export default function Testimonials() {
             ))}
           </div>
         </div>
+
+        <Reveal delay={0.1}>
+          <a
+            href="https://www.linkedin.com/in/aniruddhavanshiv/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-1.5 text-[12.5px] text-neutral-300 hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white transition"
+          >
+            More about Aniruddha on LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </Reveal>
       </div>
     </section>
   );

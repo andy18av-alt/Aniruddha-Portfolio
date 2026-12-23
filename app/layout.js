@@ -1,7 +1,18 @@
-import Script from 'next/script';
+import { Inter, Instrument_Serif } from 'next/font/google'
 import { Analytics } from "@vercel/analytics/next"
 import WhatsAppButton from '@/components/WhatsAppButton'
+import MotionProvider from '@/components/MotionProvider'
 import './globals.css'
+
+// Self-hosted at build time by next/font: no request to Google Fonts, no layout shift.
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' })
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-instrument-serif',
+})
 
 const title = 'Aniruddha Vanshiv — Operations, Trust & Safety, AI-Enabled Business Leadership'
 const description = 'Associate Director with 13+ years across E-commerce, Trust & Safety, Customer Experience, Marketplace Operations, Reverse Logistics, and AI-enabled transformation.'
@@ -87,21 +98,13 @@ export default function RootLayout({ children }) {
   }
 
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`dark ${inter.variable} ${instrumentSerif.variable}`}>
       <body className="antialiased bg-[#0a0a0a] text-neutral-100">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <WhatsAppButton />
         <Analytics />
       </body>

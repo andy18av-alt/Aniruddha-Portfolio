@@ -1,11 +1,39 @@
 'use client'
 
-import { Mail, Phone, MapPin, Linkedin, ArrowUpRight } from "lucide-react";
-import { Reveal, Eyebrow } from "./shared";
+import { useState } from "react";
+import { Mail, Phone, MapPin, Linkedin, ArrowUpRight, Copy, Check, Download, ClipboardCheck } from "lucide-react";
+import { Reveal, Eyebrow, trackEvent, openAskAI, RESUME_FILE } from "./shared";
 import ContactForm from "./ContactForm";
 
+const EMAIL = 'aniruddha.vanshiv@gmail.com';
+
+function CopyEmailButton() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      trackEvent('email_copied');
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={copied ? 'Email address copied' : 'Copy email address'}
+      className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-full border text-[11px] transition active:scale-[0.97] ${copied ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300' : 'border-white/10 text-neutral-300 hover:text-white hover:border-white/25'}`}
+    >
+      {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+      <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
+    </button>
+  );
+}
+
 // =============== CONTACT ===============
-export default function Contact() {
+export default function Contact({ hasResume = false }) {
   return (
     <section id="contact" className="relative py-32 lg:py-44 border-t border-white/5 overflow-hidden">
       <div className="absolute inset-0 ambient-glow pointer-events-none" />
@@ -23,7 +51,10 @@ export default function Contact() {
           {/* LEFT — direct channels */}
           <Reveal delay={0.1} className="lg:col-span-5">
             <div className="space-y-6">
-              <div className="text-[10px] uppercase tracking-[0.28em] text-neutral-500">Direct channels</div>
+              <div className="flex items-center justify-between gap-3">
+                <div className="text-[10px] uppercase tracking-[0.28em] text-neutral-500">Direct channels</div>
+                <CopyEmailButton />
+              </div>
               <div className="grid gap-px bg-white/5 border border-white/8 rounded-2xl overflow-hidden">
                 {[
                   { icon: Mail, label: 'Email', value: 'aniruddha.vanshiv@gmail.com', href: 'mailto:aniruddha.vanshiv@gmail.com' },
@@ -51,6 +82,25 @@ export default function Contact() {
                     </Comp>
                   );
                 })}
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                {hasResume && (
+                  <a
+                    href={RESUME_FILE}
+                    download
+                    onClick={() => trackEvent('resume_download', { from: 'contact' })}
+                    className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white text-black text-[12.5px] font-medium hover:bg-neutral-200 active:scale-[0.98] transition"
+                  >
+                    <Download className="w-3.5 h-3.5" /> Download résumé
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => { trackEvent('fit_check_open', { from: 'contact' }); openAskAI({ tab: 'fit' }); }}
+                  className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-white/15 text-[12.5px] text-neutral-100 hover:border-white/35 hover:bg-white/[0.03] active:scale-[0.98] transition"
+                >
+                  <ClipboardCheck className="w-3.5 h-3.5" /> Check fit with your job description
+                </button>
               </div>
               <div className="pt-2 text-[12px] text-neutral-500 leading-relaxed border-l border-white/10 pl-4">
                 For executive search, leadership opportunities, advisory engagements, or AI‑enabled operations programs — please use the form. All inquiries reviewed personally.

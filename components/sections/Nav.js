@@ -1,9 +1,9 @@
 'use client'
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, MapPin, Linkedin, Sparkles } from "lucide-react";
-import { scrollTo } from "./shared";
+import { scrollTo, SECTIONS } from "./shared";
 import AskAniruddhaDrawer from "./AskAniruddhaDrawer";
 
 // =============== Navigation ===============
@@ -11,6 +11,18 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [isAiDrawerOpen, setIsAiDrawerOpen] = useState(false);
+  const [aiRequest, setAiRequest] = useState(null);
+
+  // Other parts of the page open Ask AI with a preset question or tab
+  useEffect(() => {
+    const onOpen = (e) => {
+      setAiRequest({ ...(e.detail || {}), nonce: Date.now() });
+      setOpen(false);
+      setIsAiDrawerOpen(true);
+    };
+    window.addEventListener('ask-ai:open', onOpen);
+    return () => window.removeEventListener('ask-ai:open', onOpen);
+  }, []);
   
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -25,20 +37,10 @@ export default function Nav() {
     return () => { document.body.style.overflow = ''; };
   }, [open, isAiDrawerOpen]);
 
-  const items = [
-    ['About', 'about', 'The leader behind the work'],
-    ['Impact', 'impact', 'Outcomes measured in business impact'], 
-    ['Expertise', 'expertise', 'Core leadership capabilities'], 
-    ['Case Studies', 'work', 'Evidence of applied leadership'], 
-    ['AI Leadership', 'ai', 'Applied AI capabilities'], 
-    ['AI × Domain', 'ai-domain-product', 'AI across products and industries'],
-    ['Philosophy', 'philosophy', 'Leadership Philosophy'], 
-    ['Experience', 'experience', 'A leadership journey'], 
-    ['Education', 'education', 'Engineering rigor and strategy'], 
-    ['Voices', 'voices', 'What collaborators say'], 
-    ['Contact', 'contact', 'Open to opportunities'], 
-  ];
+  const items = SECTIONS.map(({ label, id, sub }) => [label, id, sub]);
   
+  const closeAi = useCallback(() => setIsAiDrawerOpen(false), []);
+
   const goTo = (id) => { 
     setOpen(false); 
     setTimeout(() => scrollTo(id), 240); 
@@ -62,17 +64,7 @@ export default function Nav() {
             <span className="text-[13px] font-medium tracking-tight text-neutral-200 hidden sm:inline">Aniruddha Vanshiv</span>
           </button>
           
-          <div className="hidden xl:flex items-center gap-5">
-            {items.map(([label, id]) => (
-              <button
-                key={id}
-                onClick={() => scrollTo(id)}
-                className="text-[11.5px] tracking-tight text-neutral-400 hover:text-white transition-colors link-underline whitespace-nowrap"
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          {/* Desktop section links live in the left rail (SectionRail.js) */}
           
           <div className="flex items-center gap-2 flex-shrink-0">
             {/* Ask AI Button */}
@@ -87,6 +79,13 @@ export default function Nav() {
               <Sparkles className="w-3 h-3 text-neutral-300 group-hover:text-white transition-colors" />
               <span>Ask AI</span>
             </button>
+
+            <a
+              href="/brief"
+              className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-medium px-3 h-8 rounded-full border border-white/15 text-neutral-200 hover:bg-white/[0.06] transition-all whitespace-nowrap"
+            >
+              Quick view
+            </a>
 
             <button
               onClick={() => scrollTo('contact')}
@@ -151,6 +150,14 @@ export default function Nav() {
                   <ArrowUpRight className="w-4 h-4 text-emerald-400" />
                 </button>
 
+                <a
+                  href="/brief"
+                  className="w-full mb-6 -mt-3 flex items-center justify-between px-5 py-3.5 rounded-2xl border border-white/10 bg-white/[0.02] text-neutral-200 text-[13px]"
+                >
+                  <span>Recruiter quick view: everything on one page</span>
+                  <ArrowUpRight className="w-4 h-4 text-neutral-400" />
+                </a>
+
                 <nav className="flex-1 space-y-1">
                   {items.map(([label, id, sub], i) => (
                     <motion.button
@@ -199,7 +206,7 @@ export default function Nav() {
         </AnimatePresence>
       </motion.nav>
 
-      <AskAniruddhaDrawer isOpen={isAiDrawerOpen} onClose={() => setIsAiDrawerOpen(false)} />
+      <AskAniruddhaDrawer isOpen={isAiDrawerOpen} onClose={closeAi} request={aiRequest} />
     </>
   );
 }

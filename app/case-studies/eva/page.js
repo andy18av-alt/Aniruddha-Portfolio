@@ -23,6 +23,8 @@ import {
   Workflow,
   Zap,
 } from 'lucide-react'
+import { track } from '@vercel/analytics'
+import { CaseSummary, ReadingProgress } from '@/components/CaseStudyKit'
 
 const heroBadges = [
   'AI Strategy',
@@ -343,6 +345,7 @@ export default function EVACaseStudyPage() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#05070d] text-neutral-100 selection:bg-cyan-400/30 selection:text-white">
+      <ReadingProgress color="bg-cyan-300" />
       <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_0%,rgba(34,211,238,.16),transparent_25%),radial-gradient(circle_at_0%_40%,rgba(59,130,246,.08),transparent_22%),radial-gradient(circle_at_100%_70%,rgba(16,185,129,.06),transparent_18%)]" />
 
       <header className="sticky top-0 z-20 border-b border-white/6 bg-[#05070d]/80 backdrop-blur-xl">
@@ -363,6 +366,7 @@ export default function EVACaseStudyPage() {
 
           <a
             href="https://eva-chief-of-staff.lovable.app"
+            onClick={() => track('demo_launch', { product: 'EVA', from: 'case-page' })}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-[10px] uppercase tracking-[0.14em] text-neutral-200 transition hover:bg-white/5"
@@ -431,6 +435,7 @@ export default function EVACaseStudyPage() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href="https://eva-chief-of-staff.lovable.app"
+            onClick={() => track('demo_launch', { product: 'EVA', from: 'case-page' })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-medium text-black transition hover:bg-neutral-200"
@@ -459,6 +464,17 @@ export default function EVACaseStudyPage() {
           </div>
         </div>
       </section>
+
+      <CaseSummary
+        accent="text-cyan-300/70"
+        items={[
+          ['Problem', 'Live events create incidents that need fast decisions. Manual coordination slows recovery, many teams need synchronized updates, and disruptions hit attendees directly.'],
+          ['My role', 'Designed and built it for the Be10X AI Generalist Hackathon: the product concept, the multi-agent decision flow, the dashboard and the published prototype.'],
+          ['What I built', 'An event-operations prototype that detects an incident, analyzes its impact, plans recovery and writes an executive brief, with an operations dashboard.'],
+          ['Result', '2nd Runner-up at the Be10X AI Generalist Hackathon (July 2026). The published demo uses deterministic scenarios for stability; live Gemini orchestration is on the roadmap.'],
+        ]}
+        builtWith={['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Lovable', 'Gemini-ready architecture']}
+      />
 
       <section className="border-y border-white/6 bg-white/[0.015] py-8">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 sm:grid-cols-3 lg:grid-cols-6 sm:px-8 lg:px-10">
@@ -610,6 +626,7 @@ export default function EVACaseStudyPage() {
                 <div className="mt-8">
                   <a
                     href="https://eva-chief-of-staff.lovable.app"
+            onClick={() => track('demo_launch', { product: 'EVA', from: 'case-page' })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-medium text-black transition hover:bg-neutral-200"
@@ -693,6 +710,7 @@ export default function EVACaseStudyPage() {
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <a
                 href="https://eva-chief-of-staff.lovable.app"
+            onClick={() => track('demo_launch', { product: 'EVA', from: 'case-page' })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-xs font-medium text-black transition hover:bg-neutral-200"
