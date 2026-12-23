@@ -66,10 +66,10 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
 
       <motion.div
         style={{ y: yShift, opacity }}
-        className="relative mx-auto max-w-7xl px-6 lg:px-10 w-full grid lg:grid-cols-12 gap-x-12 gap-y-16 lg:gap-y-0 items-start py-16 lg:py-24 min-h-[calc(100svh-6rem)]"
+        className="relative mx-auto max-w-7xl px-6 lg:px-10 w-full grid lg:grid-cols-12 gap-x-12 gap-y-16 lg:gap-y-0 items-start py-8 lg:py-10 min-h-[calc(100svh-6rem)]"
       >
         {/* LEFT — content */}
-        <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center space-y-8 lg:space-y-10">
+        <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center space-y-6 lg:space-y-7">
 
           {/* First screen: rendered without entrance animation so it is readable on first paint */}
           <div className="inline-flex items-center gap-3 px-3.5 h-8 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm w-fit">
@@ -88,7 +88,7 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
             </p>
           </div>
 
-          <p className="font-display text-[38px] sm:text-[50px] lg:text-[64px] xl:text-[72px] leading-[0.98] tracking-[-0.045em] font-medium text-white">
+          <p className="font-display text-[34px] sm:text-[44px] lg:text-[50px] xl:text-[56px] leading-[1] tracking-[-0.045em] font-medium text-white">
             <span className="block">
               Building{" "}
               <span className="serif italic font-normal text-neutral-200">
@@ -121,20 +121,6 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
             ))}
           </ul>
 
-          <p className="max-w-[560px] text-[15.5px] sm:text-base leading-[1.7] text-neutral-400">
-            Associate Director with{" "}
-            <span className="text-neutral-200">13+ years</span> building
-            products, trust systems, and AI-enabled operating models that
-            improve customer experience, reduce risk, and deliver measurable
-            business outcomes.
-          </p>
-
-          <p className="hidden lg:block max-w-[560px] text-[14px] leading-[1.75] text-neutral-500">
-            I design products that simplify complexity—combining product
-            strategy, operational excellence, trust &amp; safety, and
-            practical AI to create scalable systems that help businesses
-            move faster, operate smarter, and serve customers better.
-          </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {hasResume ? (
@@ -185,6 +171,21 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
               Prefer to ask? Request it through the contact form
             </button>
           )}
+
+          <p className="max-w-[560px] text-[15.5px] sm:text-base leading-[1.7] text-neutral-400">
+            Associate Director with{" "}
+            <span className="text-neutral-200">13+ years</span> building
+            products, trust systems, and AI-enabled operating models that
+            improve customer experience, reduce risk, and deliver measurable
+            business outcomes.
+          </p>
+
+          <p className="hidden lg:block max-w-[560px] text-[14px] leading-[1.75] text-neutral-500">
+            I design products that simplify complexity—combining product
+            strategy, operational excellence, trust &amp; safety, and
+            practical AI to create scalable systems that help businesses
+            move faster, operate smarter, and serve customers better.
+          </p>
 
           {/* Capability line */}
           <Reveal delay={0.40}>
