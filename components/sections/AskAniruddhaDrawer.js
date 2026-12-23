@@ -2,8 +2,117 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, Sparkles, ShieldAlert, Cpu, TrendingUp, Users, FolderGit2, Volume2, Square } from "lucide-react";
+import { X, Send, Sparkles, ShieldAlert, Cpu, TrendingUp, Users, FolderGit2, Volume2, Square, ClipboardCheck, MessageSquareText, ArrowUpRight, Loader2 } from "lucide-react";
 import ReactMarkdown from 'react-markdown';
+import { trackEvent } from "./shared";
+
+const MATCH_STYLES = {
+  'Direct': 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
+  'Transferable': 'border-sky-400/30 bg-sky-400/10 text-sky-300',
+  'Not documented': 'border-white/15 bg-white/[0.04] text-neutral-400',
+};
+
+// =============== Job-description fit check ===============
+function FitCheck() {
+  const [jd, setJd] = useState("");
+  const [state, setState] = useState({ status: 'idle', error: '', data: null });
+
+  const run = async (e) => {
+    e.preventDefault();
+    if (state.status === 'loading') return;
+    setState({ status: 'loading', error: '', data: null });
+    trackEvent('fit_check_run');
+    try {
+      const res = await fetch('/api/fit-check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jd }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'The check could not be completed. Please try again.');
+      setState({ status: 'done', error: '', data });
+    } catch (err) {
+      setState({ status: 'error', error: err.message, data: null });
+    }
+  };
+
+  const data = state.data;
+
+  return (
+    <div className="flex-1 overflow-y-auto p-6 space-y-6">
+      <div>
+        <div className="text-[13.5px] text-white font-medium">Check fit against a job description</div>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-neutral-400">
+          Paste a job description. Each requirement is matched to Aniruddha&apos;s documented record as Direct, Transferable or Not documented, with a link to the proof. Nothing is invented: &ldquo;Not documented&rdquo; means this portfolio doesn&apos;t show it.
+        </p>
+      </div>
+
+      <form onSubmit={run} className="space-y-3">
+        <label htmlFor="fit-jd" className="sr-only">Job description</label>
+        <textarea
+          id="fit-jd"
+          value={jd}
+          onChange={(e) => setJd(e.target.value)}
+          rows={8}
+          maxLength={12000}
+          placeholder="Paste the job description here…"
+          className="w-full resize-y rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 text-[13px] leading-relaxed text-white placeholder-neutral-500 focus:outline-none focus:border-white/30 transition-colors"
+        />
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-[11px] text-neutral-500 tabular-nums">{jd.length.toLocaleString('en-IN')} / 12,000</span>
+          <button
+            type="submit"
+            disabled={jd.trim().length < 150 || state.status === 'loading'}
+            className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-white text-black text-[12.5px] font-medium hover:bg-neutral-200 active:scale-[0.98] disabled:opacity-40 transition"
+          >
+            {state.status === 'loading' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ClipboardCheck className="w-3.5 h-3.5" />}
+            {state.status === 'loading' ? 'Checking…' : 'Check fit'}
+          </button>
+        </div>
+      </form>
+
+      {state.status === 'error' && (
+        <div role="alert" className="rounded-2xl border border-red-400/20 bg-red-400/[0.05] p-4 text-[12.5px] text-red-200">
+          {state.error}
+        </div>
+      )}
+
+      {data && (
+        <div className="space-y-4" aria-live="polite">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+            {data.role && <div className="text-[10px] uppercase tracking-[0.2em] text-neutral-500">{data.role}</div>}
+            <div className="mt-2 flex flex-wrap gap-2">
+              {['Direct', 'Transferable', 'Not documented'].map((m) => (
+                <span key={m} className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 h-6 text-[10.5px] ${MATCH_STYLES[m]}`}>
+                  <span className="tabular-nums font-medium">{data.counts?.[m] || 0}</span> {m}
+                </span>
+              ))}
+            </div>
+            {data.summary && <p className="mt-3 text-[13px] leading-relaxed text-neutral-300">{data.summary}</p>}
+          </div>
+
+          <ul className="space-y-2.5">
+            {data.requirements.map((r, i) => (
+              <li key={i} className="rounded-2xl border border-white/8 bg-[#0b0b0b] p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="text-[13px] text-white font-medium leading-snug">{r.requirement}</div>
+                  <span className={`shrink-0 inline-flex items-center rounded-full border px-2.5 h-6 text-[10.5px] ${MATCH_STYLES[r.match]}`}>{r.match}</span>
+                </div>
+                {r.evidence && <p className="mt-2 text-[12.5px] leading-relaxed text-neutral-400">{r.evidence}</p>}
+                {r.proof && (
+                  <a href={r.proof.href} className="mt-2.5 inline-flex items-center gap-1 text-[11.5px] text-neutral-200 underline underline-offset-4 decoration-white/30 hover:decoration-white">
+                    {r.proof.label} <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="text-[11px] text-neutral-500 leading-relaxed">AI-generated from the documented portfolio record. Please confirm details directly with Aniruddha.</p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 const SUGGESTIONS = [
   { id: 'trust', label: "Trust & Safety", question: "How has Aniruddha approached Trust & Safety?", icon: ShieldAlert },
@@ -13,7 +122,8 @@ const SUGGESTIONS = [
   { id: 'projects', label: "Case Studies", question: "Show me his most relevant projects.", icon: FolderGit2 }
 ];
 
-export default function AskAniruddhaDrawer({ isOpen, onClose }) {
+export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
+  const [tab, setTab] = useState('chat');
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
@@ -83,6 +193,7 @@ export default function AskAniruddhaDrawer({ isOpen, onClose }) {
       }
     }
 
+    trackEvent('ask_ai_question', { kind: isCustom ? queryTypeOrText : 'typed' });
     const newMessages = [...messages, { role: 'user', content: userQueryText }];
     setMessages(newMessages);
     setInput("");
@@ -141,6 +252,26 @@ export default function AskAniruddhaDrawer({ isOpen, onClose }) {
     }
   };
 
+  // Opened from elsewhere on the page (hero chips, buttons) with a preset question or tab
+  useEffect(() => {
+    if (!request || !isOpen) return;
+    if (request.tab === 'fit') {
+      setTab('fit');
+    } else if (request.question) {
+      setTab('chat');
+      handleQuery(request.question, false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [request?.nonce, isOpen]);
+
+  // Close with Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!input.trim() || isThinking) return;
@@ -161,6 +292,9 @@ export default function AskAniruddhaDrawer({ isOpen, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Ask Aniruddha AI guide"
             className="w-full max-w-xl bg-[#0d0d0d] border-l border-white/10 flex flex-col h-full shadow-2xl"
           >
             {/* Header */}
@@ -193,6 +327,25 @@ export default function AskAniruddhaDrawer({ isOpen, onClose }) {
               </button>
             </div>
 
+            {/* Tabs */}
+            <div role="tablist" aria-label="Ask AI mode" className="px-6 pt-4 flex items-center gap-2 border-b border-white/[0.06] pb-4">
+              {[
+                ['chat', 'Ask a question', MessageSquareText],
+                ['fit', 'Check fit with a JD', ClipboardCheck],
+              ].map(([id, label, Icon]) => (
+                <button
+                  key={id}
+                  role="tab"
+                  aria-selected={tab === id}
+                  onClick={() => setTab(id)}
+                  className={`inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border text-[11.5px] font-medium transition ${tab === id ? 'border-white/25 bg-white/10 text-white' : 'border-white/10 text-neutral-400 hover:text-white hover:border-white/20'}`}
+                >
+                  <Icon className="w-3.5 h-3.5" /> {label}
+                </button>
+              ))}
+            </div>
+
+            {tab === 'fit' ? <FitCheck /> : (<>
             {/* Chat Stream */}
             <div className="flex-1 overflow-y-auto p-6 space-y-6">
               {messages.map((msg, index) => (
@@ -301,6 +454,7 @@ export default function AskAniruddhaDrawer({ isOpen, onClose }) {
                 <Send className="w-3.5 h-3.5" />
               </button>
             </form>
+            </>)}
           </motion.div>
         </motion.div>
       )}

@@ -7,6 +7,9 @@
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
+import { track } from '@vercel/analytics'
+import { CaseSummary, ReadingProgress } from '@/components/CaseStudyKit'
+import TrustOSWalkthrough from '@/components/TrustOSWalkthrough'
 import {
   ArrowLeft, ArrowUpRight, BrainCircuit, CircleDot, Eye, FileCheck2,
   Gauge, Gavel, GitBranch, GitPullRequest, Layers3, LockKeyhole, Network,
@@ -259,13 +262,14 @@ function InvestigationCard() {
 export default function TrustOSCaseStudy() {
   return (
     <main className="min-h-screen bg-[#070a12] text-neutral-100 selection:bg-violet-500/30 selection:text-white overflow-x-hidden">
+      <ReadingProgress color="bg-violet-300" />
       <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_75%_0%,rgba(91,33,182,.14),transparent_28%),radial-gradient(circle_at_0%_35%,rgba(14,116,144,.08),transparent_25%)]" />
 
       <header className="relative z-20 border-b border-white/6 bg-[#070a12]/80 backdrop-blur-xl sticky top-0">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between">
           <div className="flex items-center gap-5"><Link href="/" className="inline-flex items-center gap-2.5 text-sm text-neutral-400 hover:text-white transition-colors"><ArrowLeft className="w-4 h-4" /> Back to portfolio</Link><div className="hidden md:block h-5 w-px bg-white/10" /><TrustOSLogo size="sm" compact /></div>
           <div className="hidden sm:flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-neutral-600"><span>TrustOS</span><span>·</span><span>Product Case Study</span></div>
-          <a href="https://risk-arbiter.lovable.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-[10px] uppercase tracking-[0.14em] text-neutral-200 hover:bg-white/5 transition"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Live demo <ArrowUpRight className="w-3 h-3" /></a>
+          <a href="https://risk-arbiter.lovable.app/" target="_blank" rel="noopener noreferrer" onClick={() => track('demo_launch', { product: 'TrustOS', from: 'case-page' })} className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-[10px] uppercase tracking-[0.14em] text-neutral-200 hover:bg-white/5 transition"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Live demo <ArrowUpRight className="w-3 h-3" /></a>
         </div>
       </header>
 
@@ -279,12 +283,25 @@ export default function TrustOSCaseStudy() {
               <p className="mt-7 max-w-2xl text-xl sm:text-2xl leading-relaxed tracking-tight text-neutral-300">An AI-native operating system for <span className="text-white">explainable marketplace investigations</span> and human-governed enforcement.</p>
               <p className="mt-6 max-w-xl text-sm leading-7 text-neutral-500">Designed around a simple premise: AI should compress investigation work and improve decision quality without removing human accountability from consequential actions.</p>
               <div className="mt-8 flex flex-wrap gap-2">{['Multi-Agent AI', 'Risk Intelligence', 'Policy Intelligence', 'Human-in-the-Loop', 'Enterprise AI'].map(x => <span key={x} className="rounded-full border border-white/10 bg-white/[0.025] px-3.5 py-2 text-[10px] uppercase tracking-[0.12em] text-neutral-400">{x}</span>)}</div>
-              <div className="mt-9 flex flex-wrap gap-3"><a href="https://risk-arbiter.lovable.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white text-black px-5 py-3 text-xs font-medium hover:bg-neutral-200 transition">Launch TrustOS <ArrowUpRight className="w-3.5 h-3.5" /></a><a href="https://github.com/andy18av-alt/TrustOS" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-xs text-neutral-200 hover:bg-white/5 transition">View source <ArrowUpRight className="w-3.5 h-3.5" /></a></div>
+              <div className="mt-9 flex flex-wrap gap-3"><a href="#walkthrough" className="inline-flex items-center gap-2 rounded-full border border-violet-300/30 bg-violet-400/10 px-5 py-3 text-xs text-violet-100 hover:bg-violet-400/20 transition">▶ Watch the walkthrough</a><a href="https://risk-arbiter.lovable.app/" target="_blank" rel="noopener noreferrer" onClick={() => track('demo_launch', { product: 'TrustOS', from: 'case-page' })} className="inline-flex items-center gap-2 rounded-full bg-white text-black px-5 py-3 text-xs font-medium hover:bg-neutral-200 transition">Launch TrustOS <ArrowUpRight className="w-3.5 h-3.5" /></a><a href="https://github.com/andy18av-alt/TrustOS" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-xs text-neutral-200 hover:bg-white/5 transition">View source <ArrowUpRight className="w-3.5 h-3.5" /></a></div>
             </Reveal>
             <Reveal delay={0.12}><div className="relative"><div className="absolute -inset-6 rounded-[36px] bg-violet-600/10 blur-3xl" /><CommandCenterMockup /></div></Reveal>
           </div>
         </div>
       </section>
+
+      <CaseSummary
+        accent="text-violet-300/70"
+        items={[
+          ['Problem', 'Trust & Safety does not scale linearly with marketplace complexity. Evidence is fragmented, analysts spend time collecting signals instead of judging them, and high-risk signals can be mistaken for conclusive evidence.'],
+          ['My role', 'Built independently, end to end: the product thesis, the agent design, the governance rules and the working prototype.'],
+          ['What I built', 'A multi-agent prototype with five specialist engines (evidence, policy, brand, risk council and decision) that turns a suspicious signal into an explainable recommendation, with human approval for consequential actions.'],
+          ['Result', 'A live demo and public source code. In the sample counterfeit case it found high risk but no conclusive evidence, so it withheld enforcement and routed the case to human review. No production metrics are claimed.'],
+        ]}
+        builtWith={['Lovable', 'React', 'Make', 'OpenAI', 'Multi-agent design']}
+      />
+
+      <TrustOSWalkthrough />
 
       <section className="relative z-10 border-y border-white/6 bg-white/[0.015] py-8"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">{stats.map(([value, label]) => <div key={label}><div className="text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">{value}</div><div className="mt-1 text-[9px] uppercase tracking-[0.16em] leading-4 text-neutral-600">{label}</div></div>)}</div></section>
 
@@ -348,7 +365,7 @@ export default function TrustOSCaseStudy() {
       </section>
 
       <section className="relative z-10 py-24 sm:py-36">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8 text-center"><Reveal><div className="flex justify-center"><TrustOSLogo size="hero" /></div><div className="mt-8 text-[9px] uppercase tracking-[0.28em] text-neutral-600">The vision</div><h2 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.055em] leading-[.98] text-white">An AI operating system for <span className="serif italic font-normal text-neutral-400">marketplace trust.</span></h2><p className="mt-7 mx-auto max-w-2xl text-sm sm:text-base leading-7 text-neutral-500">Continuously detecting, investigating, reasoning and learning — while keeping humans accountable for consequential decisions.</p><div className="mt-10 flex flex-wrap justify-center gap-3"><a href="https://risk-arbiter.lovable.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white text-black px-6 py-3.5 text-xs font-medium hover:bg-neutral-200 transition">Launch TrustOS <ArrowUpRight className="w-3.5 h-3.5" /></a><a href="https://github.com/andy18av-alt/TrustOS" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3.5 text-xs text-neutral-200 hover:bg-white/5 transition">Explore GitHub <ArrowUpRight className="w-3.5 h-3.5" /></a><Link href="/" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3.5 text-xs text-neutral-400 hover:text-white hover:bg-white/5 transition">Back to portfolio <ArrowLeft className="w-3.5 h-3.5" /></Link></div></Reveal></div>
+        <div className="mx-auto max-w-5xl px-5 sm:px-8 text-center"><Reveal><div className="flex justify-center"><TrustOSLogo size="hero" /></div><div className="mt-8 text-[9px] uppercase tracking-[0.28em] text-neutral-600">The vision</div><h2 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.055em] leading-[.98] text-white">An AI operating system for <span className="serif italic font-normal text-neutral-400">marketplace trust.</span></h2><p className="mt-7 mx-auto max-w-2xl text-sm sm:text-base leading-7 text-neutral-500">Continuously detecting, investigating, reasoning and learning — while keeping humans accountable for consequential decisions.</p><div className="mt-10 flex flex-wrap justify-center gap-3"><a href="https://risk-arbiter.lovable.app/" target="_blank" rel="noopener noreferrer" onClick={() => track('demo_launch', { product: 'TrustOS', from: 'case-page' })} className="inline-flex items-center gap-2 rounded-full bg-white text-black px-6 py-3.5 text-xs font-medium hover:bg-neutral-200 transition">Launch TrustOS <ArrowUpRight className="w-3.5 h-3.5" /></a><a href="https://github.com/andy18av-alt/TrustOS" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3.5 text-xs text-neutral-200 hover:bg-white/5 transition">Explore GitHub <ArrowUpRight className="w-3.5 h-3.5" /></a><Link href="/" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3.5 text-xs text-neutral-400 hover:text-white hover:bg-white/5 transition">Back to portfolio <ArrowLeft className="w-3.5 h-3.5" /></Link></div></Reveal></div>
       </section>
 
       <footer className="relative z-10 border-t border-white/6 py-8"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[9px] uppercase tracking-[0.18em] text-neutral-700"><span className="flex items-center gap-2"><img src="/trustos-logo.png" alt="" className="h-6 w-6 rounded-md object-contain" /> TrustOS · Product Case Study</span><span>Aniruddha Vanshiv · 2026</span></div></footer>

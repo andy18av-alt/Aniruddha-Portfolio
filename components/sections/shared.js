@@ -56,3 +56,32 @@ export const Eyebrow = ({ children, num }) => (
     <span>{children}</span>
   </div>
 );
+
+// =============== Section list (single source for menu + rail numbers) ===============
+export const SECTIONS = [
+  { label: 'About', id: 'about', sub: 'The leader behind the work' },
+  { label: 'Impact', id: 'impact', sub: 'Outcomes measured in business impact' },
+  { label: 'Expertise', id: 'expertise', sub: 'Core leadership capabilities' },
+  { label: 'Case Studies', id: 'work', sub: 'Evidence of applied leadership' },
+  { label: 'AI Leadership', id: 'ai', sub: 'Applied AI capabilities' },
+  { label: 'AI × Domain', id: 'ai-domain-product', sub: 'AI across products and industries' },
+  { label: 'Philosophy', id: 'philosophy', sub: 'Leadership Philosophy' },
+  { label: 'Experience', id: 'experience', sub: 'A leadership journey' },
+  { label: 'Education', id: 'education', sub: 'Engineering rigor and strategy' },
+  { label: 'Voices', id: 'voices', sub: 'What collaborators say' },
+  { label: 'Contact', id: 'contact', sub: 'Open to opportunities' },
+];
+
+// =============== Résumé file ===============
+// Drop the PDF into /public with this exact name and the download buttons switch on.
+export const RESUME_FILE = '/Aniruddha_Vanshiv_Resume.pdf';
+
+// =============== Ask AI: open the drawer from anywhere ===============
+// detail: { question?: string, tab?: 'chat' | 'fit' }
+export const openAskAI = (detail = {}) => {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent('ask-ai:open', { detail }));
+};
+
+// =============== Analytics: custom events (Vercel Web Analytics) ===============
+export { track as trackEvent } from '@vercel/analytics';

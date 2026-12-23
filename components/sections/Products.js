@@ -1,5 +1,7 @@
+'use client'
+
 import { ArrowUpRight } from "lucide-react";
-import { Reveal, Eyebrow } from "./shared";
+import { Reveal, Eyebrow, trackEvent } from "./shared";
 
 // =============== SELECTED TRANSFORMATIONS ===============
 export default function Products() {
@@ -97,7 +99,7 @@ export default function Products() {
             delay={0.1}
             y={24}
           >
-            <article className="group relative border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
+            <article className="lift group relative border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
 
               <div className="grid lg:grid-cols-12 gap-0 lg:gap-0">
 
@@ -191,6 +193,7 @@ export default function Products() {
                       href="https://risk-arbiter.lovable.app/"
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent('demo_launch', { product: 'TrustOS', from: 'case-card' })}
                       className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-white/12 text-[12.5px] text-neutral-200 hover:border-white/30 hover:bg-white/[0.03] transition-all"
                     >
                       Live Demo
@@ -223,7 +226,7 @@ export default function Products() {
             className="lg:col-span-8"
             y={24}
           >
-            <article className="group relative h-full flex flex-col border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
+            <article className="lift group relative h-full flex flex-col border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
 
               <div className="relative p-8 lg:p-12 flex-1 flex flex-col">
 
@@ -300,6 +303,7 @@ export default function Products() {
                         href={b.href}
                         target={b.target}
                         rel={b.rel}
+                        onClick={b.label === 'Live Demo' ? () => trackEvent('demo_launch', { product: 'EVA', from: 'case-card' }) : undefined}
                         className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-white/12 text-[12.5px] text-neutral-200 hover:border-white/30 hover:bg-white/[0.03] transition-all"
                       >
                         {b.label}
@@ -326,7 +330,7 @@ export default function Products() {
                 delay={0.08 + idx * 0.06}
                 y={24}
               >
-                <article className="group relative h-full flex flex-col border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
+                <article className="lift group relative h-full flex flex-col border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
 
                   <div className="p-7 lg:p-8 flex-1 flex flex-col">
 

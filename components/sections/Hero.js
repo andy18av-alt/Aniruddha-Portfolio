@@ -2,11 +2,27 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Play, Sparkles } from "lucide-react";
-import { PORTRAIT_URL, Reveal, scrollTo } from "./shared";
+import { ArrowUpRight, Download, MessageSquareText, Play, Sparkles } from "lucide-react";
+import { PORTRAIT_URL, Reveal, scrollTo, openAskAI, trackEvent, RESUME_FILE } from "./shared";
+
+const TRUSTOS_DEMO = "https://risk-arbiter.lovable.app/";
+
+// Figures already used elsewhere on the site (Impact section) and in the career facts.
+const PROOF_CHIPS = [
+  { value: "₹80Cr+", label: "business impact" },
+  { value: "250+ bps", label: "Gross-to-Net improvement" },
+  { value: "Team of 7", label: "led directly" },
+];
+
+// "Ask me about…" chips under the AI twin video. Each opens Ask AI with the question.
+const ASK_CHIPS = [
+  { label: "Trust & Safety", question: "How has Aniruddha approached Trust & Safety?" },
+  { label: "What he built with AI", question: "What has he actually built with AI?" },
+  { label: "Business impact", question: "What measurable business outcomes has he delivered?" },
+];
 
 // =============== HERO ===============
-export default function Hero() {
+export default function Hero({ hasResume = false, hasCaptions = false }) {
   const ref = useRef(null);
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -23,7 +39,15 @@ export default function Hero() {
     if (videoRef.current) {
       videoRef.current.play();
       setIsPlaying(true);
+      trackEvent("twin_video_play");
     }
+  };
+
+  const requestResume = () => {
+    trackEvent("resume_request_click", { from: "hero" });
+    sessionStorage.setItem("resumeRequest", "true");
+    window.dispatchEvent(new Event("storage"));
+    scrollTo("contact");
   };
 
   return (
@@ -47,86 +71,120 @@ export default function Hero() {
         {/* LEFT — content */}
         <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center space-y-8 lg:space-y-10">
 
-          <Reveal>
-            <div className="inline-flex items-center gap-3 px-3.5 h-8 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm w-fit">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+          {/* First screen: rendered without entrance animation so it is readable on first paint */}
+          <div className="inline-flex items-center gap-3 px-3.5 h-8 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm w-fit">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+            <span className="text-[10.5px] tracking-[0.24em] uppercase text-neutral-300 font-medium">
+              Available for Executive Leadership Opportunities
+            </span>
+          </div>
 
-              <span className="text-[10.5px] tracking-[0.24em] uppercase text-neutral-300 font-medium">
-                Available for Executive Leadership Opportunities
-              </span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.06}>
-            <h1 className="font-display text-[42px] sm:text-[54px] lg:text-[72px] xl:text-[80px] leading-[0.98] tracking-[-0.045em] font-medium text-white">
-              <span className="block">
-                Building{" "}
-                <span className="serif italic font-normal text-neutral-200">
-                  AI-powered
-                </span>{" "}
-                products
-              </span>
-
-              <span className="block">
-                that{" "}
-                <span className="serif italic font-normal text-neutral-200">
-                  transform
-                </span>{" "}
-                operations
-              </span>
-
-              <span className="block">
-                at enterprise scale.
-              </span>
+          <div>
+            <h1 className="font-display text-[30px] sm:text-[36px] lg:text-[40px] leading-[1.05] tracking-[-0.035em] font-medium text-white">
+              Aniruddha Vanshiv
             </h1>
-          </Reveal>
-
-          <Reveal delay={0.16}>
-            <p className="max-w-[560px] text-[15.5px] sm:text-base leading-[1.7] text-neutral-400">
-              Associate Director with{" "}
-              <span className="text-neutral-200">13+ years</span> building
-              products, trust systems, and AI-enabled operating models that
-              improve customer experience, reduce risk, and deliver measurable
-              business outcomes.
+            <p className="mt-3 max-w-[600px] text-[15px] sm:text-[16px] leading-[1.6] text-neutral-300">
+              Associate Director · Operations, Trust &amp; Safety, Customer Experience and AI‑enabled transformation · 13+ years in e‑commerce
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.24}>
-            <p className="max-w-[560px] text-[14px] leading-[1.75] text-neutral-500">
-              I design products that simplify complexity—combining product
-              strategy, operational excellence, trust &amp; safety, and
-              practical AI to create scalable systems that help businesses
-              move faster, operate smarter, and serve customers better.
-            </p>
-          </Reveal>
+          <p className="font-display text-[38px] sm:text-[50px] lg:text-[64px] xl:text-[72px] leading-[0.98] tracking-[-0.045em] font-medium text-white">
+            <span className="block">
+              Building{" "}
+              <span className="serif italic font-normal text-neutral-200">
+                AI-powered
+              </span>{" "}
+              products
+            </span>
+            <span className="block">
+              that{" "}
+              <span className="serif italic font-normal text-neutral-200">
+                transform
+              </span>{" "}
+              operations
+            </span>
+            <span className="block">
+              at enterprise scale.
+            </span>
+          </p>
 
-          <Reveal delay={0.32}>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-
-              <button
-                onClick={() => scrollTo("work")}
-                className="group inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white text-black text-[13px] font-medium hover:bg-neutral-200 transition-colors"
+          {/* Proof chips */}
+          <ul className="flex flex-wrap gap-2.5" aria-label="Proof points">
+            {PROOF_CHIPS.map((c) => (
+              <li
+                key={c.value}
+                className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-4 h-10"
               >
-                View Case Studies
+                <span className="font-display text-[15px] tracking-[-0.02em] text-white">{c.value}</span>
+                <span className="text-[12px] text-neutral-400">{c.label}</span>
+              </li>
+            ))}
+          </ul>
 
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </button>
+          <p className="max-w-[560px] text-[15.5px] sm:text-base leading-[1.7] text-neutral-400">
+            Associate Director with{" "}
+            <span className="text-neutral-200">13+ years</span> building
+            products, trust systems, and AI-enabled operating models that
+            improve customer experience, reduce risk, and deliver measurable
+            business outcomes.
+          </p>
 
-              <button
-                onClick={() => {
-                  sessionStorage.setItem('resumeRequest', 'true');
-                  window.dispatchEvent(new Event('storage'));
-                  scrollTo('contact');
-                }}
-                className="group inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/15 text-[13px] font-medium text-neutral-100 hover:border-white/35 hover:bg-white/[0.03] transition-all"
+          <p className="hidden lg:block max-w-[560px] text-[14px] leading-[1.75] text-neutral-500">
+            I design products that simplify complexity—combining product
+            strategy, operational excellence, trust &amp; safety, and
+            practical AI to create scalable systems that help businesses
+            move faster, operate smarter, and serve customers better.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            {hasResume ? (
+              <a
+                href={RESUME_FILE}
+                download
+                onClick={() => trackEvent("resume_download", { from: "hero" })}
+                className="group inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white text-black text-[13px] font-medium hover:bg-neutral-200 active:scale-[0.98] transition"
               >
-                Request Resume
-
-                <ArrowUpRight className="w-4 h-4 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <Download className="w-4 h-4" />
+                Download résumé
+              </a>
+            ) : (
+              <button
+                onClick={requestResume}
+                className="group inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white text-black text-[13px] font-medium hover:bg-neutral-200 active:scale-[0.98] transition"
+              >
+                Request résumé
+                <ArrowUpRight className="w-4 h-4" />
               </button>
+            )}
 
-            </div>
-          </Reveal>
+            <a
+              href={TRUSTOS_DEMO}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("demo_launch", { product: "TrustOS", from: "hero" })}
+              className="group inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/15 text-[13px] font-medium text-neutral-100 hover:border-white/35 hover:bg-white/[0.03] active:scale-[0.98] transition"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Try TrustOS
+              <ArrowUpRight className="w-4 h-4 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            </a>
+
+            <button
+              onClick={() => scrollTo("work")}
+              className="inline-flex items-center gap-1.5 h-11 px-3 text-[13px] text-neutral-400 hover:text-white transition-colors link-underline"
+            >
+              View case studies
+            </button>
+          </div>
+
+          {hasResume && (
+            <button
+              onClick={requestResume}
+              className="-mt-4 w-fit text-[12px] text-neutral-500 hover:text-neutral-300 transition-colors underline underline-offset-4 decoration-white/20"
+            >
+              Prefer to ask? Request it through the contact form
+            </button>
+          )}
 
           {/* Capability line */}
           <Reveal delay={0.40}>
@@ -178,6 +236,10 @@ export default function Hero() {
               <img
                 src={PORTRAIT_URL}
                 alt="Aniruddha Vanshiv"
+                width={1152}
+                height={768}
+                fetchPriority="high"
+                decoding="async"
                 className="h-full w-full object-cover object-[center_20%] grayscale contrast-[1.08] brightness-[0.95]"
               />
 
@@ -230,7 +292,8 @@ export default function Hero() {
                 <video
                   ref={videoRef}
                   controls={isPlaying}
-                  preload="metadata"
+                  preload="none"
+                  poster="/executive-welcome-poster.jpg"
                   playsInline
                   className="w-full aspect-video object-cover"
                 >
@@ -238,14 +301,25 @@ export default function Hero() {
                     src="/Executive_Welcome_Aniruddha_Vanshiv.mp4"
                     type="video/mp4"
                   />
+                  {hasCaptions && (
+                    <track
+                      kind="captions"
+                      src="/Executive_Welcome_Aniruddha_Vanshiv.vtt"
+                      srcLang="en"
+                      label="English"
+                      default
+                    />
+                  )}
                   Your browser does not support the video tag.
                 </video>
 
                 {/* Custom Creative Cover Overlay (Visible before play) */}
                 {!isPlaying && (
-                  <div 
+                  <button
+                    type="button"
                     onClick={handlePlayVideo}
-                    className="absolute inset-0 z-10 cursor-pointer flex flex-col items-center justify-center p-6 bg-gradient-to-b from-black/50 via-black/80 to-black/95 backdrop-blur-[2px] transition-all group-hover:bg-black/70"
+                    aria-label="Play the 28-second AI executive introduction"
+                    className="absolute inset-0 z-10 cursor-pointer flex flex-col items-center justify-center p-6 bg-gradient-to-b from-black/30 via-black/55 to-black/85 transition-all group-hover:bg-black/60"
                   >
                     {/* Ambient glow effect */}
                     <div className="absolute w-32 h-32 rounded-full bg-white/[0.03] blur-xl pointer-events-none" />
@@ -264,9 +338,30 @@ export default function Hero() {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </button>
                 )}
 
+              </div>
+
+              {/* Ask me about… chips: open Ask AI with that question */}
+              <div className="mt-4">
+                <div className="text-[10px] uppercase tracking-[0.22em] text-neutral-500 mb-2.5">Ask me about</div>
+                <div className="flex flex-wrap gap-2">
+                  {ASK_CHIPS.map((c) => (
+                    <button
+                      key={c.label}
+                      type="button"
+                      onClick={() => {
+                        trackEvent("ask_ai_chip", { topic: c.label, from: "hero" });
+                        openAskAI({ question: c.question });
+                      }}
+                      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-white/10 bg-white/[0.02] text-[11.5px] text-neutral-300 hover:text-white hover:border-white/25 hover:bg-white/[0.06] active:scale-[0.98] transition"
+                    >
+                      <MessageSquareText className="w-3 h-3 text-neutral-500" />
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </Reveal>
