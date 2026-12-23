@@ -178,12 +178,25 @@ export default function CaseRoom() {
 
   // Show each stage at least REVEAL_GAP after the previous one, so cached runs still
   // read as agents finishing one after another.
-  const reveal = (fn) => {
+  const reveal = (myRun, fn) => {
     const now = Date.now();
     const at = Math.max(now, lastReveal.current + REVEAL_GAP);
     lastReveal.current = at;
-    const myRun = runRef.current;
     timers.current.push(setTimeout(() => { if (runRef.current === myRun) fn(); }, at - now));
+  };
+
+  // Switching cases clears the previous result, so an old run never shows under a new case id.
+  const selectCase = (id) => {
+    if (id === pick) return;
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    runRef.current += 1;
+    setRunId(runRef.current);
+    setData({});
+    setMeta({});
+    setError('');
+    setStatus('idle');
+    setPick(id);
   };
 
   const run = async () => {
@@ -197,7 +210,8 @@ export default function CaseRoom() {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     runRef.current += 1;
-    setRunId(runRef.current);
+    const myRun = runRef.current;
+    setRunId(myRun);
     setData({});
     setMeta({});
     setError('');
@@ -223,6 +237,7 @@ export default function CaseRoom() {
       const decoder = new TextDecoder();
       let buf = '';
       for (;;) {
+        if (runRef.current !== myRun) { reader.cancel().catch(() => {}); break; }
         const { done, value } = await reader.read();
         if (done) break;
         buf += decoder.decode(value, { stream: true });
@@ -234,15 +249,16 @@ export default function CaseRoom() {
           let ev;
           try { ev = JSON.parse(line); } catch { continue; }
           if (ev.stage === 'error') {
-            reveal(() => { setError(ev.error); setStatus('error'); });
+            reveal(myRun, () => { setError(ev.error); setStatus('error'); });
           } else if (ev.stage === 'done') {
-            reveal(() => { setMeta(ev); setStatus('done'); });
+            reveal(myRun, () => { setMeta(ev); setStatus('done'); });
           } else {
-            reveal(() => setData((d) => ({ ...d, [ev.stage]: ev.output })));
+            reveal(myRun, () => setData((d) => ({ ...d, [ev.stage]: ev.output })));
           }
         }
       }
     } catch (err) {
+      if (runRef.current !== myRun) return;
       setError(err.message);
       setStatus('error');
     }
@@ -283,7 +299,7 @@ export default function CaseRoom() {
               <button
                 key={c.id}
                 type="button"
-                onClick={() => setPick(c.id)}
+                onClick={() => selectCase(c.id)}
                 aria-pressed={pick === c.id}
                 className={`w-full text-left rounded-2xl border p-4 transition ${pick === c.id ? 'border-white/25 bg-white/[0.05]' : 'border-white/8 bg-white/[0.015] hover:border-white/15'}`}
               >
@@ -297,7 +313,7 @@ export default function CaseRoom() {
             ))}
             <button
               type="button"
-              onClick={() => setPick('custom')}
+              onClick={() => selectCase('custom')}
               aria-pressed={pick === 'custom'}
               className={`w-full text-left rounded-2xl border border-dashed p-4 transition ${pick === 'custom' ? 'border-white/30 bg-white/[0.05]' : 'border-white/12 hover:border-white/25'}`}
             >
