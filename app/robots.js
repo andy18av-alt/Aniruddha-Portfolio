@@ -2,7 +2,7 @@ const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.aniruddhavanshi
 
 export default function robots() {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: '/api/' },
+    rules: { userAgent: '*', allow: '/', disallow: ['/api/', '/for/'] },
     sitemap: `${baseUrl}/sitemap.xml`,
   }
 }
