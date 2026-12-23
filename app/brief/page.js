@@ -93,7 +93,7 @@ export default function BriefPage() {
               <li>MBA, IIM Bangalore (2013 – 2015)</li>
               <li>B.Tech, Mechanical Engineering, COEP (2006 – 2010)</li>
               <li>2nd Runner-up, Be10X AI Generalist Hackathon (July 2026)</li>
-              <li>Mission Impossible Award · Captain Cool Award</li>
+              <li>Mission Impossible Award and Captain Cool Award, Flipkart</li>
             </ul>
           </div>
         </section>

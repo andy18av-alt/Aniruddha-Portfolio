@@ -6,8 +6,8 @@ import { Reveal, Eyebrow } from "./shared";
 // Awards and institutions from the documented career facts.
 const PROOF_STRIP = [
   { icon: Award, title: '2nd Runner-up', sub: 'Be10X AI Generalist Hackathon, July 2026 · EVA' },
-  { icon: Award, title: 'Mission Impossible Award', sub: '' },
-  { icon: Award, title: 'Captain Cool Award', sub: '' },
+  { icon: Award, title: 'Mission Impossible Award', sub: 'Flipkart' },
+  { icon: Award, title: 'Captain Cool Award', sub: 'Flipkart' },
   { icon: Building2, title: 'Flipkart', sub: 'July 2015 – July 2026' },
   { icon: GraduationCap, title: 'IIM Bangalore', sub: 'MBA' },
   { icon: GraduationCap, title: 'COEP', sub: 'B.Tech, Mechanical Engineering' },
