@@ -11,9 +11,12 @@ import { SOURCE_MAP } from "@/lib/sources";
 // A half-streamed marker at the end is hidden until it completes.
 function prepareAnswer(content) {
   const order = [];
-  let text = String(content || '').replace(/\[S:[^\]]*$/, '');
-  text = text.replace(/\s*\[S:\s*([^\]]+)\]/g, (_, inner) => {
-    const ids = inner.split(/[,;]/).map((x) => x.trim().replace(/^S:/, '').trim()).filter((id) => SOURCE_MAP[id]);
+  // Hide a half-streamed marker at the very end, e.g. "[S:impact-8" or "[impact-8".
+  let text = String(content || '').replace(/\s*\[(?:S:)?[a-z0-9,;:\s-]*$/i, '');
+  // Accept [S:id], [id], and lists like [S:a, S:b]; leave real markdown links alone.
+  text = text.replace(/\s*\[((?:S:\s*)?[a-z0-9-]+(?:\s*[,;]\s*(?:S:\s*)?[a-z0-9-]+)*)\](?!\()/gi, (whole, inner) => {
+    const ids = inner.split(/[,;]/).map((x) => x.trim().replace(/^S:\s*/i, '').trim()).filter((id) => SOURCE_MAP[id]);
+    if (!ids.length) return whole;
     return ids.map((id) => {
       let n = order.indexOf(id);
       if (n < 0) { order.push(id); n = order.length - 1; }
@@ -23,7 +26,7 @@ function prepareAnswer(content) {
   return { text, order };
 }
 
-const plainText = (content) => String(content || '').replace(/\s*\[S:[^\]]*\]?/g, '');
+const plainText = (content) => prepareAnswer(content).text.replace(/\s*\[\d+\]\(#cite-[^)]+\)/g, '');
 
 const MATCH_STYLES = {
   'Direct': 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
