@@ -50,7 +50,7 @@ export default function Experience() {
             <div className="space-y-14">
               {roles.map((r, i) => (
                 <Reveal key={i} delay={i * 0.06}>
-                  <div className="relative pl-12">
+                  <div id={i === 0 ? "src-exp-flipkart" : "src-exp-bpcl"} className="relative pl-12">
                     <div className="absolute left-0 top-1.5 h-7 w-7 rounded-full border border-white/15 bg-black flex items-center justify-center">
                       <span className={`h-2 w-2 rounded-full ${r.current ? 'bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.6)]' : 'bg-neutral-500'}`} />
                     </div>

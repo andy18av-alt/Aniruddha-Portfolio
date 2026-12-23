@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import Nav from '@/components/sections/Nav'
 import Hero from '@/components/sections/Hero'
+import CaseRoom from '@/components/sections/CaseRoom'
 import About from '@/components/sections/About'
 import Leadership from '@/components/sections/Leadership'
 import Expertise from '@/components/sections/Expertise'
@@ -34,6 +35,7 @@ export default function App() {
       <Nav />
       <SectionRail />
       <Hero hasResume={hasResume} hasCaptions={hasCaptions} />
+      <CaseRoom />
       <About />
       <Leadership />
       <Expertise />

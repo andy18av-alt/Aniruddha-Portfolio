@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Download, MessageSquareText, Play, Sparkles } from "lucide-react";
 import { PORTRAIT_URL, Reveal, scrollTo, openAskAI, trackEvent, RESUME_FILE } from "./shared";
+import SignalField from "../SignalField";
 
 const TRUSTOS_DEMO = "https://risk-arbiter.lovable.app/";
 
@@ -58,6 +59,16 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
     >
       {/* Grid bg */}
       <div className="absolute inset-0 grid-bg opacity-60 pointer-events-none" />
+
+      {/* Visual signature: signals settle out of noise onto the grid */}
+      <SignalField
+        className="absolute inset-0 w-full h-full"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'linear-gradient(to right, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.35) 45%, rgba(10,10,10,0) 70%), linear-gradient(to top, #0a0a0a 0%, rgba(10,10,10,0) 22%)' }}
+      />
 
       {/* Ambient gradient */}
       <div className="absolute inset-0 pointer-events-none">
@@ -143,17 +154,15 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
               </button>
             )}
 
-            <a
-              href={TRUSTOS_DEMO}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("demo_launch", { product: "TrustOS", from: "hero" })}
+            <button
+              type="button"
+              onClick={() => { trackEvent("case_room_open", { from: "hero" }); scrollTo("case-room"); }}
               className="group inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/15 text-[13px] font-medium text-neutral-100 hover:border-white/35 hover:bg-white/[0.03] active:scale-[0.98] transition"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Try TrustOS
-              <ArrowUpRight className="w-4 h-4 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </a>
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Try TrustOS live
+              <ArrowUpRight className="w-4 h-4 rotate-90 opacity-70 group-hover:opacity-100 group-hover:translate-y-0.5 transition-all" />
+            </button>
 
             <button
               onClick={() => scrollTo("work")}

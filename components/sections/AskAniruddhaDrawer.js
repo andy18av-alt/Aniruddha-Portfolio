@@ -4,7 +4,26 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Sparkles, ShieldAlert, Cpu, TrendingUp, Users, FolderGit2, Volume2, Square, ClipboardCheck, MessageSquareText, ArrowUpRight, Loader2 } from "lucide-react";
 import ReactMarkdown from 'react-markdown';
-import { trackEvent } from "./shared";
+import { trackEvent, focusSource } from "./shared";
+import { SOURCE_MAP } from "@/lib/sources";
+
+// Turn [S:id] citation markers into numbered links the renderer shows as chips.
+// A half-streamed marker at the end is hidden until it completes.
+function prepareAnswer(content) {
+  const order = [];
+  let text = String(content || '').replace(/\[S:[^\]]*$/, '');
+  text = text.replace(/\s*\[S:\s*([^\]]+)\]/g, (_, inner) => {
+    const ids = inner.split(/[,;]/).map((x) => x.trim().replace(/^S:/, '').trim()).filter((id) => SOURCE_MAP[id]);
+    return ids.map((id) => {
+      let n = order.indexOf(id);
+      if (n < 0) { order.push(id); n = order.length - 1; }
+      return ` [${n + 1}](#cite-${id})`;
+    }).join('');
+  });
+  return { text, order };
+}
+
+const plainText = (content) => String(content || '').replace(/\s*\[S:[^\]]*\]?/g, '');
 
 const MATCH_STYLES = {
   'Direct': 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
@@ -39,7 +58,7 @@ function FitCheck() {
   const data = state.data;
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 space-y-6">
+    <div className="flex-1 overflow-y-auto scroll-dark p-6 space-y-6">
       <div>
         <div className="text-[13.5px] text-white font-medium">Check fit against a job description</div>
         <p className="mt-1.5 text-[12.5px] leading-relaxed text-neutral-400">
@@ -114,6 +133,70 @@ function FitCheck() {
   );
 }
 
+
+function AssistantAnswer({ content, onCite, children }) {
+  const { text, order } = prepareAnswer(content);
+  return (
+    <div className="max-w-[92%] rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-[13.5px] text-neutral-200 space-y-3">
+      <div className="text-neutral-300 leading-relaxed prose prose-invert max-w-none prose-p:my-2 prose-ul:my-2 prose-li:my-0.5">
+        <ReactMarkdown
+          components={{
+            a: ({ node, href = '', children: label, ...props }) => {
+              if (href.startsWith('#cite-')) {
+                const id = href.slice(6);
+                const src = SOURCE_MAP[id];
+                return (
+                  <button
+                    type="button"
+                    onClick={() => onCite(src)}
+                    title={src ? `Source: ${src.label}` : 'Source'}
+                    aria-label={src ? `Source ${label}: ${src.label}` : `Source ${label}`}
+                    className="not-prose inline-flex items-center justify-center align-super ml-0.5 min-w-[16px] h-4 px-1 rounded-full border border-emerald-400/40 bg-emerald-400/10 text-[9.5px] font-semibold leading-none text-emerald-300 hover:bg-emerald-400/25 transition-colors"
+                  >
+                    {label}
+                  </button>
+                );
+              }
+              return (
+                <a
+                  {...props}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white underline underline-offset-4 decoration-white/50 hover:decoration-white font-medium transition-all"
+                >{label}</a>
+              );
+            },
+          }}
+        >
+          {text}
+        </ReactMarkdown>
+      </div>
+
+      {order.length > 0 && (
+        <div className="pt-2 border-t border-white/[0.06]">
+          <div className="text-[9.5px] uppercase tracking-[0.2em] text-neutral-500 mb-2">Sources on this site</div>
+          <div className="flex flex-wrap gap-1.5">
+            {order.map((id, n) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => onCite(SOURCE_MAP[id])}
+                className="inline-flex items-center gap-1.5 h-7 pl-1.5 pr-2.5 rounded-full border border-white/10 bg-white/[0.03] text-[11px] text-neutral-300 hover:text-white hover:border-emerald-400/40 transition-colors"
+              >
+                <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-400/15 text-[9.5px] font-semibold text-emerald-300">{n + 1}</span>
+                {SOURCE_MAP[id].label}
+                <ArrowUpRight className="w-3 h-3 text-neutral-500" />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {children}
+    </div>
+  );
+}
+
 const SUGGESTIONS = [
   { id: 'trust', label: "Trust & Safety", question: "How has Aniruddha approached Trust & Safety?", icon: ShieldAlert },
   { id: 'ai', label: "AI & Automation", question: "What has he actually built with AI?", icon: Cpu },
@@ -160,7 +243,7 @@ export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
 
     speechSynthesis.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(plainText(text));
     utterance.rate = 1.0;
     utterance.pitch = 1.0;
 
@@ -208,7 +291,10 @@ export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
         })
       });
 
-      if (!res.ok) throw new Error("Stream failed");
+      if (!res.ok) {
+        const info = await res.json().catch(() => ({}));
+        throw new Error(info.error || "Stream failed");
+      }
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -245,9 +331,11 @@ export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
       }
     } catch (err) {
       setIsThinking(false);
-      setMessages(prev => [...prev, { 
-        role: 'assistant', 
-        content: "I encountered an issue connecting to the live assistant. Please try again or reach out via the contact section." 
+      setMessages(prev => [...prev, {
+        role: 'assistant',
+        content: err?.message && err.message !== "Stream failed"
+          ? err.message
+          : "I couldn't reach the live guide just now. Please try again, or use the contact section."
       }]);
     }
   };
@@ -271,6 +359,20 @@ export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [isOpen, onClose]);
+
+  // A citation closes the drawer, scrolls to the source line and highlights it.
+  // Sources on other pages (case studies) open that page instead.
+  const openCitation = (src) => {
+    if (!src) return;
+    trackEvent('ask_ai_citation', { source: src.id });
+    const onHome = typeof window !== 'undefined' && window.location.pathname === '/';
+    if (onHome && src.target && document.getElementById(src.target)) {
+      onClose();
+      window.setTimeout(() => focusSource(src), 380);
+    } else {
+      window.location.href = src.href;
+    }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -314,7 +416,7 @@ export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
                       <Sparkles className="w-2.5 h-2.5" /> AI Guide
                     </span>
                   </div>
-                  <p className="text-[11px] text-neutral-400">Executive Digital Concierge</p>
+                  <p className="text-[11px] text-neutral-400">Every answer cites the line on this site it comes from</p>
                 </div>
               </div>
 
@@ -347,7 +449,7 @@ export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
 
             {tab === 'fit' ? <FitCheck /> : (<>
             {/* Chat Stream */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+            <div className="flex-1 overflow-y-auto scroll-dark p-6 space-y-6">
               {messages.map((msg, index) => (
                 <div
                   key={index}
@@ -358,23 +460,7 @@ export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
                       {msg.content}
                     </div>
                   ) : (
-                    <div className="max-w-[92%] rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-[13.5px] text-neutral-200 space-y-3">
-                      <div className="text-neutral-300 leading-relaxed prose prose-invert max-w-none">
-                        <ReactMarkdown
-                          components={{
-                            a: ({ node, ...props }) => (
-                              <a 
-                                {...props} 
-                                target="_blank" 
-                                rel="noopener noreferrer" 
-                                className="text-white underline underline-offset-4 decoration-white/50 hover:decoration-white font-medium transition-all"
-                              />
-                            )
-                          }}
-                        >
-                          {msg.content}
-                        </ReactMarkdown>
-                      </div>
+                    <AssistantAnswer content={msg.content} onCite={openCitation}>
 
                       {/* Read Out Loud Button */}
                       {msg.content && (
@@ -398,7 +484,7 @@ export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
                           </button>
                         </div>
                       )}
-                    </div>
+                    </AssistantAnswer>
                   )}
                 </div>
               ))}
@@ -406,7 +492,7 @@ export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
               {isThinking && (
                 <div className="flex items-center gap-2 text-neutral-400 text-[12.5px] italic p-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  Analyzing records...
+                  Checking the record…
                 </div>
               )}
               <div ref={chatEndRef} />

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
 import { Reveal, Eyebrow, trackEvent } from "./shared";
 
@@ -9,7 +9,7 @@ import { Reveal, Eyebrow, trackEvent } from "./shared";
 // stories in lib/knowledgeBase.js (star_frameworks) and the career facts; no new figures.
 const METRICS = [
   {
-    value: '13+', label: 'Years Experience', sub: 'Enterprise scale · commerce · AI',
+    key: 'years', value: '13+', label: 'Years Experience', sub: 'Enterprise scale · commerce · AI',
     story: [
       ['Where', 'Flipkart, July 2015 to July 2026, after retail operations at Bharat Petroleum (2010 to 2012).'],
       ['Scope', 'Post-order experience, returns, Gross-to-Net, Trust & Safety design and marketplace policy.'],
@@ -17,7 +17,7 @@ const METRICS = [
     ],
   },
   {
-    value: '₹80Cr+', label: 'Business Impact', sub: 'Realized across programs',
+    key: '80cr', value: '₹80Cr+', label: 'Business Impact', sub: 'Realized across programs',
     story: [
       ['Problem', 'Marketplace economics needed systematic improvement across returns, risk, policy and operations.'],
       ['What I changed', 'Connected customer experience, returns, policy and operational mechanisms, working with Product, Engineering, Analytics, Finance and Business.'],
@@ -25,7 +25,7 @@ const METRICS = [
     ],
   },
   {
-    value: '250+', label: 'bps G2N Improvement', sub: 'Gross‑to‑Net optimization',
+    key: 'g2n', value: '250+', label: 'bps G2N Improvement', sub: 'Gross‑to‑Net optimization',
     story: [
       ['Problem', 'Gross-to-Net had to improve while balancing customer experience, returns, risk and operations.'],
       ['What I changed', 'Prioritized interventions through structured problem decomposition and data, and built scalable mechanisms instead of one-off fixes.'],
@@ -33,7 +33,7 @@ const METRICS = [
     ],
   },
   {
-    value: 'Millions', label: 'Customers Impacted', sub: 'Trust · CX · Reverse logistics',
+    key: 'returns', value: 'Millions', label: 'Customers Impacted', sub: 'Trust · CX · Reverse logistics',
     story: [
       ['Problem', 'The post-order and returns journey carried defects that hurt both customers and business economics.'],
       ['What I changed', 'Redesigned customer-facing and operational returns mechanisms, using data to find experience defects and failure points.'],
@@ -41,7 +41,7 @@ const METRICS = [
     ],
   },
   {
-    value: 'Enterprise', label: 'AI · Product · Operations', sub: 'Cross‑functional leadership',
+    key: 'enterprise', value: 'Enterprise', label: 'AI · Product · Operations', sub: 'Cross‑functional leadership',
     story: [
       ['Charters', 'Smartchecks personalization, Rules Platform migration, Perfect Order Experience and hyperlocal expansion.'],
       ['Working with', 'Product, Engineering, Analytics, Operations, Finance and Business teams.'],
@@ -53,8 +53,14 @@ const METRICS = [
 function MetricTile({ m, i }) {
   const [open, setOpen] = useState(false);
   const panelId = `impact-story-${i}`;
+  // Ask AI citations can point at a tile: open its story when that happens.
+  useEffect(() => {
+    const onFocus = (e) => { if (e.detail?.id === `src-impact-${m.key}`) setOpen(true); };
+    window.addEventListener('source:focus', onFocus);
+    return () => window.removeEventListener('source:focus', onFocus);
+  }, [m.key]);
   return (
-    <div className="bg-[#0a0a0a] p-7 lg:p-8 h-full flex flex-col justify-between min-h-[220px] lg:min-h-[260px] group hover:bg-[#0d0d0d] transition-colors">
+    <div id={`src-impact-${m.key}`} className="bg-[#0a0a0a] p-7 lg:p-8 h-full flex flex-col justify-between min-h-[220px] lg:min-h-[260px] group hover:bg-[#0d0d0d] transition-colors">
       <div className="text-[10px] uppercase tracking-[0.22em] text-neutral-500 tabular-nums">
         {String(i + 1).padStart(2, '0')}
       </div>
