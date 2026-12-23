@@ -58,6 +58,8 @@ For each important requirement in the job description (at most ${MAX_REQUIREMENT
 - "evidence": one sentence in the third person, using only facts and figures that appear in the knowledge base.
   Never invent or round metrics, titles, dates, team sizes, budgets, geographies or employers.
   Never turn collaboration into ownership, or transferable experience into direct experience.
+  People leadership: he directly managed a team of 7. The seller-support footprint of about 200 people was governed, not directly managed.
+  So a requirement to manage, lead or build a team larger than 7 is "Transferable", never "Direct": say he governed a ~200-person footprint and directly managed 7.
   For "Not documented", write what is missing instead of evidence.
 - "proof": one of ${Object.keys(PROOF).join(', ')}, or "" when nothing on the site supports it.
 
