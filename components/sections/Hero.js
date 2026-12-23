@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Download, MessageSquareText, Play, Sparkles } from "lucide-react";
 import { PORTRAIT_URL, Reveal, scrollTo, openAskAI, trackEvent, RESUME_FILE } from "./shared";
+import SignalField from "../SignalField";
 
 const TRUSTOS_DEMO = "https://risk-arbiter.lovable.app/";
 
@@ -58,6 +59,16 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
     >
       {/* Grid bg */}
       <div className="absolute inset-0 grid-bg opacity-60 pointer-events-none" />
+
+      {/* Visual signature: signals settle out of noise onto the grid */}
+      <SignalField
+        className="absolute inset-0 w-full h-full"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'linear-gradient(to right, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.35) 45%, rgba(10,10,10,0) 70%), linear-gradient(to top, #0a0a0a 0%, rgba(10,10,10,0) 22%)' }}
+      />
 
       {/* Ambient gradient */}
       <div className="absolute inset-0 pointer-events-none">

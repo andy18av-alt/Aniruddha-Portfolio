@@ -52,7 +52,9 @@ export const Reveal = ({ children, delay = 0, className = "", y = 24 }) => {
 export const Eyebrow = ({ children, num }) => (
   <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-neutral-400 font-medium">
     {num && <span className="text-neutral-600 tabular-nums">{num}</span>}
-    <span className="h-px w-8 bg-neutral-700"></span>
+    <span className="relative h-px w-8 bg-gradient-to-r from-neutral-700 to-emerald-400/60">
+      <span className="absolute -right-0.5 -top-[2px] h-[5px] w-[5px] rounded-full bg-emerald-400/80 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
+    </span>
     <span>{children}</span>
   </div>
 );
