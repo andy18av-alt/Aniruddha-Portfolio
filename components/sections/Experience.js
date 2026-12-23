@@ -14,6 +14,7 @@ export default function Experience() {
         'Trust & Safety transformation across marketplace ecosystem',
         'Reverse logistics and customer experience redesign',
         'Fraud prevention and marketplace governance frameworks',
+        'Governed seller contact and incident management for marketplace operations: a seller‑support footprint of about 200 people, alongside a directly managed team of 7',
         'Hyperlocal initiatives and operational redesign',
         'AI‑enabled operational systems and intelligent automation',
         'Large‑scale cross‑functional execution across Product, Engineering, Analytics, Finance & Business',

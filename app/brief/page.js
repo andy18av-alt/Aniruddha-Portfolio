@@ -84,6 +84,7 @@ export default function BriefPage() {
               <li>Trust &amp; Safety design, fraud and counterfeit reduction, marketplace policy and governance</li>
               <li>Returns and post-order customer experience</li>
               <li>Gross-to-Net optimization</li>
+              <li>Governed seller contact and incident management for marketplace operations, a seller-support footprint of about 200 people</li>
               <li>Directly led a team of 7; cross-functional work with Product, Engineering, Analytics, Finance and Business</li>
             </ul>
           </div>
