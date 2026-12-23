@@ -143,17 +143,15 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
               </button>
             )}
 
-            <a
-              href={TRUSTOS_DEMO}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("demo_launch", { product: "TrustOS", from: "hero" })}
+            <button
+              type="button"
+              onClick={() => { trackEvent("case_room_open", { from: "hero" }); scrollTo("case-room"); }}
               className="group inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/15 text-[13px] font-medium text-neutral-100 hover:border-white/35 hover:bg-white/[0.03] active:scale-[0.98] transition"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Try TrustOS
-              <ArrowUpRight className="w-4 h-4 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </a>
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Try TrustOS live
+              <ArrowUpRight className="w-4 h-4 rotate-90 opacity-70 group-hover:opacity-100 group-hover:translate-y-0.5 transition-all" />
+            </button>
 
             <button
               onClick={() => scrollTo("work")}
