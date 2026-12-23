@@ -23,6 +23,10 @@ function prepareAnswer(content) {
       return ` [${n + 1}](#cite-${id})`;
     }).join('');
   });
+  // Keep the site's own term even when the model rewords it ("Gross-by-Net").
+  text = text.replace(/Gross[\s-]+(?:by|of|and)[\s-]+Net/gi, 'Gross-to-Net');
+  // Put sentence punctuation before the citation chips, so a lone "." never wraps onto the next line.
+  text = text.replace(/((?: \[\d+\]\(#cite-[a-z0-9-]+\))+)([.,;:!?])/gi, '$2$1');
   return { text, order };
 }
 
