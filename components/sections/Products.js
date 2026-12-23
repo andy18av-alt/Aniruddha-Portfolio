@@ -80,8 +80,8 @@ export default function Products() {
           <Reveal delay={0.1} className="lg:col-span-5">
             <p className="text-[14px] leading-relaxed text-neutral-400 max-w-md">
               Selected work at the intersection of product strategy, operational
-              systems and practical AI — each built, demoed and documented
-              around a real business problem.
+              systems and practical AI — each shipped, measured and evaluated
+              on business outcomes.
             </p>
           </Reveal>
         </div>

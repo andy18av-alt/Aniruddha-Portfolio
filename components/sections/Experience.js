@@ -15,7 +15,7 @@ export default function Experience() {
         'Reverse logistics and customer experience redesign',
         'Fraud prevention and marketplace governance frameworks',
         'Hyperlocal initiatives and operational redesign',
-        'Smartchecks personalization and Rules Platform migration',
+        'AI‑enabled operational systems and intelligent automation',
         'Large‑scale cross‑functional execution across Product, Engineering, Analytics, Finance & Business',
       ],
     },

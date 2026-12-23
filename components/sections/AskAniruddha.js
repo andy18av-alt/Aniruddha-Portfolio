@@ -35,7 +35,7 @@ const KNOWLEDGE_BASE = {
   },
   leadership: {
     headline: "Executive Leadership & Operations",
-    text: "With 13+ years of experience spanning leadership roles including Associate Director at Flipkart, Aniruddha leads distributed cross-functional teams to drive operational excellence.",
+    text: "With 13+ years of experience spanning leadership roles including Associate Director at Flipkart and Founder of TrustOS, Aniruddha leads distributed cross-functional teams to drive operational excellence.",
     metrics: ["13+ years of experience", "Director+ executive focus"],
     followUps: ["Tell me about his AI work", "Show me his most relevant projects"],
     link: { text: "View Leadership Journey", href: "#experience" }

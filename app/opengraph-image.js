@@ -78,7 +78,7 @@ export default async function OG() {
         }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ fontSize: 16, color: '#d4d4d8' }}>Associate Director · Operations · Trust & Safety · CX · AI</div>
-            <div style={{ fontSize: 13, color: '#71717a', letterSpacing: 3, textTransform: 'uppercase' }}>13+ years · ₹80Cr+ impact · 250+ bps G2N</div>
+            <div style={{ fontSize: 13, color: '#71717a', letterSpacing: 3, textTransform: 'uppercase' }}>13+ years · $30B+ ecosystem · 450M+ customers</div>
           </div>
           <div style={{ fontSize: 13, color: '#71717a', letterSpacing: 3, textTransform: 'uppercase', display: 'flex' }}>
             Bengaluru · India
