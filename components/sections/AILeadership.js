@@ -100,7 +100,7 @@ export default function AILeadership() {
           className="text-center max-w-3xl mx-auto"
         >
           <div className="text-neutral-500 text-xs tracking-[0.25em] uppercase">
-            06
+            05
           </div>
 
           <h2 className="mt-3 text-3xl lg:text-5xl font-display text-white">

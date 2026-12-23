@@ -20,6 +20,8 @@ export default function Nav() {
   
   useEffect(() => {
     document.body.style.overflow = open || isAiDrawerOpen ? 'hidden' : '';
+    // Lets the floating WhatsApp button hide while the Ask AI drawer is open
+    document.body.dataset.aiDrawer = isAiDrawerOpen ? 'open' : 'closed';
     return () => { document.body.style.overflow = ''; };
   }, [open, isAiDrawerOpen]);
 
@@ -29,6 +31,7 @@ export default function Nav() {
     ['Expertise', 'expertise', 'Core leadership capabilities'], 
     ['Case Studies', 'work', 'Evidence of applied leadership'], 
     ['AI Leadership', 'ai', 'Applied AI capabilities'], 
+    ['AI × Domain', 'ai-domain-product', 'AI across products and industries'],
     ['Philosophy', 'philosophy', 'Leadership Philosophy'], 
     ['Experience', 'experience', 'A leadership journey'], 
     ['Education', 'education', 'Engineering rigor and strategy'], 

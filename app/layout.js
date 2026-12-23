@@ -5,7 +5,7 @@ import './globals.css'
 
 const title = 'Aniruddha Vanshiv — Operations, Trust & Safety, AI-Enabled Business Leadership'
 const description = 'Associate Director with 13+ years across E-commerce, Trust & Safety, Customer Experience, Marketplace Operations, Reverse Logistics, and AI-enabled transformation.'
-const url = process.env.NEXT_PUBLIC_BASE_URL || 'https://trust-scale-ai-1.preview.emergentagent.com'
+const url = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.aniruddhavanshiv.com'
 
 export const metadata = {
   metadataBase: new URL(url),
@@ -43,7 +43,6 @@ export const metadata = {
     card: 'summary_large_image',
     title,
     description,
-    creator: '@aniruddhavanshiv',
   },
   robots: {
     index: true,
@@ -71,13 +70,16 @@ export default function RootLayout({ children }) {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Aniruddha Vanshiv',
-    jobTitle: 'Associate Director — Operations, Trust & Safety, AI-Enabled Business Leadership',
-    worksFor: { '@type': 'Organization', name: 'Flipkart' },
+    jobTitle: 'Operations, Trust & Safety and AI-Enabled Business Leader',
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Management Bangalore' },
+      { '@type': 'CollegeOrUniversity', name: 'COEP Technological University' },
+    ],
     address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
     email: 'aniruddha.vanshiv@gmail.com',
     telephone: '+91-9739299852',
     url,
-    sameAs: ['https://www.linkedin.com/in/aniruddhavanshiv'],
+    sameAs: ['https://www.linkedin.com/in/aniruddhavanshiv/'],
     knowsAbout: [
       'Operations', 'Trust & Safety', 'Customer Experience', 'Marketplace Operations',
       'Reverse Logistics', 'Fraud Prevention', 'AI-enabled Operations', 'Program Management',
@@ -95,6 +97,10 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="antialiased bg-[#0a0a0a] text-neutral-100">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
         {children}
         <WhatsAppButton />
         <Analytics />
