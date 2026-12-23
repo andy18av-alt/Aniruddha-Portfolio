@@ -46,7 +46,7 @@ export default function Education() {
           <div className="lg:col-span-8 grid md:grid-cols-2 gap-px bg-white/5 border border-white/8 rounded-2xl overflow-hidden">
             {items.map(({ school, shortName, degree, field, period, tags, icon: Icon }, i) => (
               <Reveal key={school} delay={i * 0.08}>
-                <div className="group bg-[#0a0a0a] p-7 lg:p-9 h-full flex flex-col gap-6 hover:bg-[#0e0e0e] transition-colors">
+                <div id={i === 0 ? "src-edu-iimb" : "src-edu-coep"} className="group bg-[#0a0a0a] p-7 lg:p-9 h-full flex flex-col gap-6 hover:bg-[#0e0e0e] transition-colors">
                   <div className="flex items-start justify-between">
                     <div className="h-11 w-11 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/25 transition-colors">
                       <Icon className="w-4 h-4 text-neutral-300" strokeWidth={1.4} />

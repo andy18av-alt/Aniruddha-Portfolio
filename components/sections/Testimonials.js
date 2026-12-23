@@ -32,7 +32,7 @@ export default function Testimonials() {
 
         {/* Social proof strip */}
         <Reveal delay={0.08}>
-          <ul className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-white/[0.06] border border-white/[0.06] rounded-2xl overflow-hidden" aria-label="Awards and institutions">
+          <ul className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-white/[0.06] border border-white/[0.06] rounded-2xl overflow-hidden" aria-label="Awards and institutions" id="src-awards">
             {PROOF_STRIP.map(({ icon: Icon, title, sub }) => (
               <li key={title} className="bg-[#0a0a0a] p-5 flex flex-col gap-3">
                 <Icon className="w-4 h-4 text-neutral-500" strokeWidth={1.5} />
@@ -47,7 +47,7 @@ export default function Testimonials() {
 
         <div className="mt-8 grid lg:grid-cols-12 gap-8">
           <Reveal className="lg:col-span-7" delay={0.1}>
-            <figure className="relative h-full border border-white/10 rounded-2xl p-8 lg:p-12 bg-gradient-to-b from-white/[0.03] to-transparent">
+            <figure id="src-voice-primary" className="relative h-full border border-white/10 rounded-2xl p-8 lg:p-12 bg-gradient-to-b from-white/[0.03] to-transparent">
               <Quote className="w-7 h-7 text-neutral-600" />
               <blockquote className="mt-6 space-y-5 text-[17px] lg:text-[19px] leading-[1.65] text-neutral-200 font-light">
                 <p>Aniruddha consistently demonstrated an ability to navigate complex and ambiguous problem spaces with clarity and focus.</p>
@@ -64,7 +64,7 @@ export default function Testimonials() {
           <div className="lg:col-span-5 grid gap-5">
             {secondary.map((t, i) => (
               <Reveal key={i} delay={0.15 + i * 0.05}>
-                <figure className="lift border border-white/8 rounded-2xl p-7 bg-[#0c0c0c] hover:border-white/20 transition-colors">
+                <figure id={`src-voice-${i}`} className="lift border border-white/8 rounded-2xl p-7 bg-[#0c0c0c] hover:border-white/20 transition-colors">
                   <Quote className="w-4 h-4 text-neutral-700" />
                   <blockquote className="mt-4 text-[14px] leading-[1.7] text-neutral-300 font-light">
                     {t.quote}

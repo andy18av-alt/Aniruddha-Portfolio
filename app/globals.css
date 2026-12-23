@@ -130,3 +130,29 @@ body[data-ai-drawer="open"] .whatsapp-fab {
   .brief-sheet * { color: #111 !important; border-color: #ddd !important; background: transparent !important; }
   .brief-sheet a { text-decoration: none !important; }
 }
+
+/* Ask AI: hide the chip-row scrollbar (was rendering as a white native bar) */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Dark, thin scrollbars inside panels */
+.scroll-dark { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.14) transparent; }
+.scroll-dark::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-dark::-webkit-scrollbar-track { background: transparent; }
+.scroll-dark::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 999px; }
+
+/* Ask AI citation: the line it came from glows for a moment */
+@keyframes source-flash {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); outline-color: rgba(52, 211, 153, 0); }
+  15% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.18); outline-color: rgba(52, 211, 153, 0.9); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); outline-color: rgba(52, 211, 153, 0); }
+}
+.source-flash {
+  outline: 1.5px solid rgba(52, 211, 153, 0.9);
+  outline-offset: 4px;
+  border-radius: 16px;
+  animation: source-flash 2.4s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .source-flash { animation: none; }
+}

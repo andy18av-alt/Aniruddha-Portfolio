@@ -85,3 +85,22 @@ export const openAskAI = (detail = {}) => {
 
 // =============== Analytics: custom events (Vercel Web Analytics) ===============
 export { track as trackEvent } from '@vercel/analytics';
+
+// =============== Citations: jump to the source line on the page ===============
+// target: a DOM id on the home page (e.g. 'src-impact-80cr'); href: fallback page.
+export const focusSource = ({ target, href } = {}) => {
+  if (typeof window === 'undefined') return false;
+  const el = target ? document.getElementById(target) : null;
+  if (!el) {
+    if (href) window.location.href = href;
+    return false;
+  }
+  window.dispatchEvent(new CustomEvent('source:focus', { detail: { id: target } }));
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('source-flash');
+  // restart the animation on repeat clicks
+  void el.offsetWidth;
+  el.classList.add('source-flash');
+  window.setTimeout(() => el.classList.remove('source-flash'), 2600);
+  return true;
+};

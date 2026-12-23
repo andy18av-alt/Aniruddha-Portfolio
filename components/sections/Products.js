@@ -99,7 +99,7 @@ export default function Products() {
             delay={0.1}
             y={24}
           >
-            <article className="lift group relative border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
+            <article id="src-trustos" className="lift group relative border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
 
               <div className="grid lg:grid-cols-12 gap-0 lg:gap-0">
 
@@ -226,7 +226,7 @@ export default function Products() {
             className="lg:col-span-8"
             y={24}
           >
-            <article className="lift group relative h-full flex flex-col border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
+            <article id="src-eva" className="lift group relative h-full flex flex-col border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
 
               <div className="relative p-8 lg:p-12 flex-1 flex flex-col">
 
@@ -330,7 +330,7 @@ export default function Products() {
                 delay={0.08 + idx * 0.06}
                 y={24}
               >
-                <article className="lift group relative h-full flex flex-col border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
+                <article id={`src-work-${idx}`} className="lift group relative h-full flex flex-col border border-white/[0.08] rounded-2xl bg-[#0a0a0a] hover:border-white/20 transition-colors overflow-hidden">
 
                   <div className="p-7 lg:p-8 flex-1 flex flex-col">
 
