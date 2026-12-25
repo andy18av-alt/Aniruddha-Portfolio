@@ -23,7 +23,7 @@ export default function Testimonials() {
   return (
     <section id="voices" className="relative py-32 lg:py-40 border-t border-white/5">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <Reveal><Eyebrow num="10">Voices</Eyebrow></Reveal>
+        <Reveal><Eyebrow num="07">Voices</Eyebrow></Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-6 font-display text-4xl lg:text-5xl tracking-[-0.04em] text-white leading-[1.05] max-w-3xl">
             What collaborators <span className="serif italic font-normal text-neutral-300">say</span>.

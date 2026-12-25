@@ -40,7 +40,7 @@ export default function Contact({ hasResume = false }) {
       <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[80vw] h-[400px] rounded-full blur-[140px] bg-white/[0.04]" />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
-        <Reveal><Eyebrow num="11">Contact</Eyebrow></Reveal>
+        <Reveal><Eyebrow num="08">Contact</Eyebrow></Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-8 font-display text-4xl lg:text-6xl tracking-[-0.045em] text-white leading-[1.02] max-w-5xl">
             Open to leadership opportunities across <span className="serif italic font-normal text-neutral-300">Operations, Trust &amp; Safety, CX Transformation, Marketplace Governance,</span> and <span className="serif italic font-normal text-neutral-300">AI‑enabled</span> Business Operations.

@@ -38,7 +38,7 @@ export default function Experience() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <Reveal><Eyebrow num="08">Experience</Eyebrow></Reveal>
+            <Reveal><Eyebrow num="05">Experience</Eyebrow></Reveal>
             <Reveal delay={0.05}>
               <h2 className="mt-6 font-display text-4xl lg:text-5xl tracking-[-0.04em] text-white leading-[1.05]">
                 A leadership <span className="serif italic font-normal text-neutral-300">journey</span> across enterprise scale.
