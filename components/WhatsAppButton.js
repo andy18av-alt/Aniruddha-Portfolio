@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react'
 import { FaWhatsapp } from 'react-icons/fa'
 
-// On phones the button used to sit on top of the text. There it is now smaller,
-// stays out of the first screen, and slides away while the reader scrolls down
-// (it comes back on scroll up or near the end of the page). Desktop is unchanged.
+// On phones the floating button used to sit on top of the text while reading.
+// There it is now smaller and shows only near the end of the page (Contact and
+// footer), so it never covers the sections above. Desktop is unchanged.
 export default function WhatsAppButton() {
   const phoneNumber = '919739299852'
   const message = encodeURIComponent(
@@ -15,28 +15,21 @@ export default function WhatsAppButton() {
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)')
-    let lastY = window.scrollY
     const update = () => {
       if (!mq.matches) { setHidden(false); return }
-      const y = window.scrollY
-      const pastFirstScreen = y > window.innerHeight * 0.9
-      const nearEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 160
-      const goingDown = y > lastY + 2
-      const goingUp = y < lastY - 2
-      lastY = y
-      setHidden((was) => {
-        if (nearEnd) return false
-        if (!pastFirstScreen) return true
-        if (goingDown) return true
-        if (goingUp) return false
-        return was
-      })
+      const contact = document.getElementById('contact')
+      const nearEnd = contact
+        ? contact.getBoundingClientRect().top < window.innerHeight * 0.6
+        : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 160
+      setHidden(!nearEnd)
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
     mq.addEventListener?.('change', update)
     return () => {
       window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
       mq.removeEventListener?.('change', update)
     }
   }, [])
