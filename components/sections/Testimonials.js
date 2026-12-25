@@ -2,6 +2,7 @@
 
 import { Quote, Award, GraduationCap, Building2, ArrowUpRight } from "lucide-react";
 import { Reveal, Eyebrow } from "./shared";
+import HackathonVideoCard from "../HackathonVideoCard";
 
 // Awards and institutions from the documented career facts.
 const PROOF_STRIP = [
@@ -43,6 +44,13 @@ export default function Testimonials() {
               </li>
             ))}
           </ul>
+        </Reveal>
+
+        {/* Hackathon result, in his own voice (only the part about the result plays) */}
+        <Reveal delay={0.09}>
+          <div className="mt-8">
+            <HackathonVideoCard />
+          </div>
         </Reveal>
 
         <div className="mt-8 grid lg:grid-cols-12 gap-8">
