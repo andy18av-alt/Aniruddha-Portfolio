@@ -219,7 +219,7 @@ export default function Hero({ hasResume = false }) {
               ease: [0.22, 1, 0.36, 1],
               delay: 0.15,
             }}
-            className="relative aspect-[4/5] w-full max-w-[340px] sm:max-w-[500px]"
+            className="relative aspect-[4/5] lg:aspect-[2/3] lg:max-h-[calc(100svh-9.5rem)] w-full max-w-[340px] sm:max-w-[500px]"
           >
             {/* soft glow */}
             <div className="absolute -inset-8 bg-gradient-to-tr from-white/[0.04] via-transparent to-transparent blur-2xl rounded-[32px]" />
