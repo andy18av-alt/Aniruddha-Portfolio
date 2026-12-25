@@ -1,11 +1,12 @@
 'use client';
 
 import { Reveal, Eyebrow } from "./shared";
+import AITwinCard from "../AITwinCard";
 
 // =============== ABOUT ===============
-export default function About() {
+export default function About({ hasCaptions = false }) {
   return (
-    <section id="about" className="relative py-32 lg:py-40">
+    <section id="about" className="relative py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
 
         <Reveal>
@@ -14,7 +15,7 @@ export default function About() {
 
         <div className="mt-10 grid lg:grid-cols-12 gap-12 lg:gap-16">
 
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 space-y-10">
             <Reveal delay={0.05}>
               <h2 className="font-display text-3xl lg:text-4xl tracking-[-0.03em] text-white leading-tight">
                 An operator at the intersection of{" "}
@@ -26,6 +27,9 @@ export default function About() {
                   intelligence.
                 </span>
               </h2>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <AITwinCard hasCaptions={hasCaptions} />
             </Reveal>
           </div>
 

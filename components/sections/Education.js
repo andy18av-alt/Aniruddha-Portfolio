@@ -30,7 +30,7 @@ export default function Education() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <Reveal><Eyebrow num="09">Education</Eyebrow></Reveal>
+            <Reveal><Eyebrow num="06">Education</Eyebrow></Reveal>
             <Reveal delay={0.05}>
               <h2 className="mt-6 font-display text-4xl lg:text-5xl tracking-[-0.04em] text-white leading-[1.05]">
                 A foundation in <span className="serif italic font-normal text-neutral-300">engineering rigor</span> and <span className="serif italic font-normal text-neutral-300">management strategy.</span>

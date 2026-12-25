@@ -7,6 +7,7 @@ import { Reveal, Eyebrow, trackEvent } from "./shared";
 // =============== SCALE METRICS ===============
 // Each tile opens to three short lines. The wording comes from the documented
 // stories in lib/knowledgeBase.js (star_frameworks) and the career facts; no new figures.
+// The three number tiles lead; the two word tiles ("secondary") sit in a quieter second row.
 const METRICS = [
   {
     key: 'years', value: '13+', label: 'Years Experience', sub: 'Enterprise scale · commerce · AI',
@@ -33,7 +34,7 @@ const METRICS = [
     ],
   },
   {
-    key: 'returns', value: 'Millions', label: 'Customers Impacted', sub: 'Trust · CX · Reverse logistics',
+    key: 'returns', value: 'Millions', secondary: true, label: 'Customers Impacted', sub: 'Trust · CX · Reverse logistics',
     story: [
       ['Problem', 'The post-order and returns journey carried defects that hurt both customers and business economics.'],
       ['What I changed', 'Redesigned customer-facing and operational returns mechanisms, using data to find experience defects and failure points.'],
@@ -41,7 +42,7 @@ const METRICS = [
     ],
   },
   {
-    key: 'enterprise', value: 'Enterprise', label: 'AI · Product · Operations', sub: 'Cross‑functional leadership',
+    key: 'enterprise', value: 'Enterprise', secondary: true, label: 'AI · Product · Operations', sub: 'Cross‑functional leadership',
     story: [
       ['Charters', 'Smartchecks personalization, Rules Platform migration, Perfect Order Experience and hyperlocal expansion.'],
       ['Working with', 'Product, Engineering, Analytics, Operations, Finance and Business teams.'],
@@ -60,15 +61,21 @@ function MetricTile({ m, i }) {
     return () => window.removeEventListener('source:focus', onFocus);
   }, [m.key]);
   return (
-    <div id={`src-impact-${m.key}`} className="bg-[#0a0a0a] p-7 lg:p-8 h-full flex flex-col justify-between min-h-[220px] lg:min-h-[260px] group hover:bg-[#0d0d0d] transition-colors">
+    <div id={`src-impact-${m.key}`} className={`bg-[#0a0a0a] h-full flex flex-col justify-between group hover:bg-[#0d0d0d] transition-colors ${m.secondary ? 'p-6 lg:p-7 min-h-[170px] lg:min-h-[190px]' : 'p-7 lg:p-8 min-h-[200px] lg:min-h-[250px]'}`}>
       <div className="text-[10px] uppercase tracking-[0.22em] text-neutral-500 tabular-nums">
         {String(i + 1).padStart(2, '0')}
       </div>
       <div>
-        <div className="font-display text-[28px] sm:text-[32px] lg:text-[30px] xl:text-[36px] leading-[1.05] tracking-[-0.03em] text-white">
-          {m.value}
-        </div>
-        <div className="mt-5 text-[13px] text-neutral-200 font-medium leading-snug">{m.label}</div>
+        {m.secondary ? (
+          <div className="font-display text-[22px] lg:text-[24px] leading-[1.1] tracking-[-0.02em] text-neutral-300">
+            {m.value}
+          </div>
+        ) : (
+          <div className="font-display text-[36px] sm:text-[34px] lg:text-[44px] xl:text-[52px] leading-[1] tracking-[-0.035em] text-white">
+            {m.value}
+          </div>
+        )}
+        <div className={`${m.secondary ? 'mt-3' : 'mt-5'} text-[13px] text-neutral-200 font-medium leading-snug`}>{m.label}</div>
         <div className="mt-1.5 text-[11px] uppercase tracking-[0.18em] text-neutral-500">{m.sub}</div>
 
         <button
@@ -108,7 +115,7 @@ function MetricTile({ m, i }) {
 
 export default function Leadership() {
   return (
-    <section id="impact" className="relative py-32 lg:py-40 border-t border-white/5">
+    <section id="impact" className="relative py-24 lg:py-32 border-t border-white/5">
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-7">
@@ -126,9 +133,9 @@ export default function Leadership() {
           </Reveal>
         </div>
 
-        <div className="mt-16 lg:mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-white/[0.06] border border-white/[0.06] rounded-2xl overflow-hidden items-start">
+        <div className="mt-14 lg:mt-20 grid grid-cols-1 sm:grid-cols-6 gap-px bg-white/[0.06] border border-white/[0.06] rounded-2xl overflow-hidden items-start">
           {METRICS.map((m, i) => (
-            <Reveal key={m.label} delay={i * 0.06} y={16} className="h-full bg-[#0a0a0a]">
+            <Reveal key={m.label} delay={i * 0.06} y={16} className={`h-full bg-[#0a0a0a] ${m.secondary ? 'sm:col-span-3' : 'sm:col-span-2'}`}>
               <MetricTile m={m} i={i} />
             </Reveal>
           ))}

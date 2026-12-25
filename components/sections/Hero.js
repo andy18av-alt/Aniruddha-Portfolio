@@ -1,9 +1,9 @@
 'use client'
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Download, MessageSquareText, Play, Sparkles } from "lucide-react";
-import { PORTRAIT_URL, Reveal, scrollTo, openAskAI, trackEvent, RESUME_FILE } from "./shared";
+import { ArrowUpRight, Download } from "lucide-react";
+import { PORTRAIT_URL, Reveal, scrollTo, trackEvent, RESUME_FILE } from "./shared";
 import SignalField from "../SignalField";
 
 const TRUSTOS_DEMO = "https://risk-arbiter.lovable.app/";
@@ -15,18 +15,9 @@ const PROOF_CHIPS = [
   { value: "Team of 7", label: "led directly" },
 ];
 
-// "Ask me about…" chips under the AI twin video. Each opens Ask AI with the question.
-const ASK_CHIPS = [
-  { label: "Trust & Safety", question: "How has Aniruddha approached Trust & Safety?" },
-  { label: "What he built with AI", question: "What has he actually built with AI?" },
-  { label: "Business impact", question: "What measurable business outcomes has he delivered?" },
-];
-
 // =============== HERO ===============
-export default function Hero({ hasResume = false, hasCaptions = false }) {
+export default function Hero({ hasResume = false }) {
   const ref = useRef(null);
-  const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -35,14 +26,6 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
 
   const yShift = useTransform(scrollYProgress, [0, 1], [0, 90]);
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
-  const handlePlayVideo = () => {
-    if (videoRef.current) {
-      videoRef.current.play();
-      setIsPlaying(true);
-      trackEvent("twin_video_play");
-    }
-  };
 
   const requestResume = () => {
     trackEvent("resume_request_click", { from: "hero" });
@@ -77,15 +60,15 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
 
       <motion.div
         style={{ y: yShift, opacity }}
-        className="relative mx-auto max-w-7xl px-6 lg:px-10 w-full grid lg:grid-cols-12 gap-x-12 gap-y-16 lg:gap-y-0 items-start py-8 lg:py-10 min-h-[calc(100svh-6rem)]"
+        className="relative mx-auto max-w-7xl px-6 lg:px-10 w-full grid lg:grid-cols-12 gap-x-12 gap-y-12 lg:gap-y-0 items-start py-8 lg:py-10 min-h-[calc(100svh-6rem)]"
       >
         {/* LEFT — content */}
         <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center space-y-6 lg:space-y-7">
 
           {/* First screen: rendered without entrance animation so it is readable on first paint */}
-          <div className="inline-flex items-center gap-3 px-3.5 h-8 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm w-fit">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
-            <span className="text-[10.5px] tracking-[0.24em] uppercase text-neutral-300 font-medium">
+          <div className="inline-flex items-center gap-2.5 sm:gap-3 px-3 sm:px-3.5 min-h-8 py-1.5 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm w-fit max-w-full">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+            <span className="leading-snug text-[9px] sm:text-[10.5px] tracking-[0.1em] sm:tracking-[0.24em] uppercase text-neutral-300 font-medium">
               Available for Executive Leadership Opportunities
             </span>
           </div>
@@ -94,12 +77,12 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
             <h1 className="font-display text-[30px] sm:text-[36px] lg:text-[40px] leading-[1.05] tracking-[-0.035em] font-medium text-white">
               Aniruddha Vanshiv
             </h1>
-            <p className="mt-3 max-w-[600px] text-[15px] sm:text-[16px] leading-[1.6] text-neutral-300">
+            <p className="mt-3 max-w-[600px] text-[14px] sm:text-[16px] leading-[1.6] text-neutral-300">
               Associate Director · Operations, Trust &amp; Safety, Customer Experience and AI‑enabled transformation · 13+ years in e‑commerce
             </p>
           </div>
 
-          <p className="font-display text-[34px] sm:text-[44px] lg:text-[50px] xl:text-[56px] leading-[1] tracking-[-0.045em] font-medium text-white">
+          <p className="font-display text-[32px] sm:text-[44px] lg:text-[50px] xl:text-[56px] leading-[1] tracking-[-0.045em] font-medium text-white">
             <span className="block">
               Building{" "}
               <span className="serif italic font-normal text-neutral-200">
@@ -120,14 +103,14 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
           </p>
 
           {/* Proof chips */}
-          <ul className="flex flex-wrap gap-2.5" aria-label="Proof points">
+          <ul className="flex flex-wrap gap-2 sm:gap-2.5" aria-label="Proof points">
             {PROOF_CHIPS.map((c) => (
               <li
                 key={c.value}
-                className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-4 h-10"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/12 bg-white/[0.03] px-3 sm:px-4 h-9 sm:h-10"
               >
-                <span className="font-display text-[15px] tracking-[-0.02em] text-white">{c.value}</span>
-                <span className="text-[12px] text-neutral-400">{c.label}</span>
+                <span className="font-display text-[14px] sm:text-[15px] tracking-[-0.02em] text-white">{c.value}</span>
+                <span className="text-[11px] sm:text-[12px] text-neutral-400">{c.label}</span>
               </li>
             ))}
           </ul>
@@ -181,7 +164,7 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
             </button>
           )}
 
-          <p className="max-w-[560px] text-[15.5px] sm:text-base leading-[1.7] text-neutral-400">
+          <p className="max-w-[560px] text-[15px] sm:text-base leading-[1.7] text-neutral-400">
             Associate Director with{" "}
             <span className="text-neutral-200">13+ years</span> building
             products, trust systems, and AI-enabled operating models that
@@ -196,8 +179,8 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
             move faster, operate smarter, and serve customers better.
           </p>
 
-          {/* Capability line */}
-          <Reveal delay={0.40}>
+          {/* Capability line (hidden on phones, where the portrait caption covers it) */}
+          <Reveal delay={0.40} className="hidden sm:block">
             <div className="pt-8 border-t border-white/[0.06] max-w-[560px]">
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.22em] text-neutral-500">
 
@@ -224,7 +207,7 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
 
         </div>
 
-        {/* RIGHT — Portrait & Creative AI Video Cover Card */}
+        {/* RIGHT — Portrait (the AI twin video now lives in About) */}
         <div className="lg:col-span-5 xl:col-span-5 relative flex flex-col items-center justify-start space-y-8">
 
           {/* Portrait Card */}
@@ -236,7 +219,7 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
               ease: [0.22, 1, 0.36, 1],
               delay: 0.15,
             }}
-            className="relative aspect-[4/5] w-full max-w-[500px]"
+            className="relative aspect-[4/5] w-full max-w-[340px] sm:max-w-[500px]"
           >
             {/* soft glow */}
             <div className="absolute -inset-8 bg-gradient-to-tr from-white/[0.04] via-transparent to-transparent blur-2xl rounded-[32px]" />
@@ -280,101 +263,6 @@ export default function Hero({ hasResume = false, hasCaptions = false }) {
             </div>
 
           </motion.div>
-
-          {/* Creative AI Video Cover Block */}
-          <Reveal delay={0.38} className="w-full max-w-[500px]">
-            <div className="w-full">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-neutral-400 font-medium">
-                  <Play className="w-3.5 h-3.5 text-neutral-300" />
-                  <span>Meet Aniruddha</span>
-                </div>
-                
-                {/* Subtle AI badge */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-white/10 bg-white/[0.03] text-[9.5px] uppercase tracking-[0.2em] text-neutral-400">
-                  <Sparkles className="w-3 h-3 text-emerald-400" />
-                  <span>AI Executive Twin</span>
-                </div>
-              </div>
-
-              <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-gradient-to-br from-neutral-900 via-black to-neutral-950 shadow-2xl group">
-                
-                <video
-                  ref={videoRef}
-                  controls={isPlaying}
-                  preload="none"
-                  poster="/executive-welcome-poster.jpg"
-                  playsInline
-                  className="w-full aspect-video object-cover"
-                >
-                  <source
-                    src="/Executive_Welcome_Aniruddha_Vanshiv.mp4"
-                    type="video/mp4"
-                  />
-                  {hasCaptions && (
-                    <track
-                      kind="captions"
-                      src="/Executive_Welcome_Aniruddha_Vanshiv.vtt"
-                      srcLang="en"
-                      label="English"
-                      default
-                    />
-                  )}
-                  Your browser does not support the video tag.
-                </video>
-
-                {/* Custom Creative Cover Overlay (Visible before play) */}
-                {!isPlaying && (
-                  <button
-                    type="button"
-                    onClick={handlePlayVideo}
-                    aria-label="Play the 28-second AI executive introduction"
-                    className="absolute inset-0 z-10 cursor-pointer flex flex-col items-center justify-center p-6 bg-gradient-to-b from-black/30 via-black/55 to-black/85 transition-all group-hover:bg-black/60"
-                  >
-                    {/* Ambient glow effect */}
-                    <div className="absolute w-32 h-32 rounded-full bg-white/[0.03] blur-xl pointer-events-none" />
-
-                    <div className="relative flex flex-col items-center text-center space-y-3">
-                      <div className="h-14 w-14 rounded-full border border-white/20 bg-white/10 backdrop-blur-md flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-white group-hover:text-black transition-all duration-300 shadow-2xl">
-                        <Play className="w-5 h-5 fill-current ml-0.5" />
-                      </div>
-
-                      <div>
-                        <div className="text-[13px] font-medium text-white tracking-tight">
-                          AI Executive Introduction
-                        </div>
-                        <div className="mt-1 text-[11px] text-neutral-400 uppercase tracking-[0.2em]">
-                          Synthetic Twin • 28 Seconds
-                        </div>
-                      </div>
-                    </div>
-                  </button>
-                )}
-
-              </div>
-
-              {/* Ask me about… chips: open Ask AI with that question */}
-              <div className="mt-4">
-                <div className="text-[10px] uppercase tracking-[0.22em] text-neutral-500 mb-2.5">Ask me about</div>
-                <div className="flex flex-wrap gap-2">
-                  {ASK_CHIPS.map((c) => (
-                    <button
-                      key={c.label}
-                      type="button"
-                      onClick={() => {
-                        trackEvent("ask_ai_chip", { topic: c.label, from: "hero" });
-                        openAskAI({ question: c.question });
-                      }}
-                      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-white/10 bg-white/[0.02] text-[11.5px] text-neutral-300 hover:text-white hover:border-white/25 hover:bg-white/[0.06] active:scale-[0.98] transition"
-                    >
-                      <MessageSquareText className="w-3 h-3 text-neutral-500" />
-                      {c.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Reveal>
 
         </div>
 

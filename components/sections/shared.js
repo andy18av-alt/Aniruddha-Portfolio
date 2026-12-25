@@ -63,11 +63,8 @@ export const Eyebrow = ({ children, num }) => (
 export const SECTIONS = [
   { label: 'About', id: 'about', sub: 'The leader behind the work' },
   { label: 'Impact', id: 'impact', sub: 'Outcomes measured in business impact' },
-  { label: 'Expertise', id: 'expertise', sub: 'Core leadership capabilities' },
+  { label: 'Expertise & AI', id: 'expertise', sub: 'Capabilities, AI learning and philosophy' },
   { label: 'Case Studies', id: 'work', sub: 'Evidence of applied leadership' },
-  { label: 'AI Leadership', id: 'ai', sub: 'Applied AI capabilities' },
-  { label: 'AI × Domain', id: 'ai-domain-product', sub: 'AI across products and industries' },
-  { label: 'Philosophy', id: 'philosophy', sub: 'Leadership Philosophy' },
   { label: 'Experience', id: 'experience', sub: 'A leadership journey' },
   { label: 'Education', id: 'education', sub: 'Engineering rigor and strategy' },
   { label: 'Voices', id: 'voices', sub: 'What collaborators say' },
