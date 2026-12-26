@@ -19,17 +19,15 @@ export const metadata = {
     siteName: 'Aniruddha Vanshiv',
     type: 'website',
     locale: 'en_US',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image', title, description, images: ['/opengraph-image'] },
   robots: { index: false, follow: true },
 }
 
 export default function VoicesPage() {
   return (
     <main className="min-h-screen flex items-center justify-center bg-black text-white">
-      <noscript>
-        <meta httpEquiv="refresh" content="0; url=/#voices" />
-      </noscript>
       <GoToVoices />
       <Link href="/#voices" className="text-white/70 underline underline-offset-4">
         Opening the Voices section…
