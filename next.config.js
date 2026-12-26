@@ -24,6 +24,13 @@ const nextConfig = {
     maxInactiveAge: 10000,
     pagesBufferLength: 2,
   },
+  // Short link without a "#", so sites that drop URL fragments (e.g. LinkedIn)
+  // can still send visitors straight to the Voices section.
+  async redirects() {
+    return [
+      { source: "/voices", destination: "/#voices", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/trust-and-safety", destination: "/trust-and-safety/index.html" },
