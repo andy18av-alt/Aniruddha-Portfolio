@@ -52,7 +52,7 @@ export default function BriefPage() {
           <div>
             <h1 className="font-display text-[32px] sm:text-[40px] leading-[1.05] tracking-[-0.035em] text-white">Aniruddha Vanshiv</h1>
             <p className="mt-2 text-[15px] text-neutral-300">Associate Director · Operations, Trust &amp; Safety, Customer Experience and AI-enabled transformation</p>
-            <p className="mt-1 text-[13px] text-neutral-500">13+ years in e-commerce · Flipkart, July 2015 – July 2026 · Bengaluru, India</p>
+            <p className="mt-1 text-[13px] text-neutral-500">13+ years in operations and strategy · 11 years at Flipkart, July 2015 – July 2026 · Bengaluru, India</p>
           </div>
           {hasResume && (
             <a

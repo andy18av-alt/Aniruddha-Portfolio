@@ -15,7 +15,7 @@ const instrumentSerif = Instrument_Serif({
 })
 
 const title = 'Aniruddha Vanshiv — Operations, Trust & Safety, AI-Enabled Business Leadership'
-const description = 'Associate Director with 13+ years across E-commerce, Trust & Safety, Customer Experience, Marketplace Operations, Reverse Logistics, and AI-enabled transformation.'
+const description = '13+ years in operations and strategy, including 11 years at Flipkart, across E-commerce, Trust & Safety, Customer Experience, Marketplace Operations, Reverse Logistics, and AI-enabled transformation.'
 const url = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.aniruddhavanshiv.com'
 
 export const metadata = {
