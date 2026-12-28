@@ -78,7 +78,7 @@ export default function Hero({ hasResume = false }) {
               Aniruddha Vanshiv
             </h1>
             <p className="mt-3 max-w-[600px] text-[14px] sm:text-[16px] leading-[1.6] text-neutral-300">
-              Associate Director · Operations, Trust &amp; Safety, Customer Experience and AI‑enabled transformation · 13+ years in e‑commerce
+              Associate Director · Operations, Trust &amp; Safety, Customer Experience and AI‑enabled transformation · 13+ years in operations and strategy, 11 years at Flipkart
             </p>
           </div>
 
@@ -165,8 +165,8 @@ export default function Hero({ hasResume = false }) {
           )}
 
           <p className="max-w-[560px] text-[15px] sm:text-base leading-[1.7] text-neutral-400">
-            Associate Director with{" "}
-            <span className="text-neutral-200">13+ years</span> building
+            <span className="text-neutral-200">13+ years</span> in operations
+            and strategy, including 11 years at Flipkart, building
             products, trust systems, and AI-enabled operating models that
             improve customer experience, reduce risk, and deliver measurable
             business outcomes.

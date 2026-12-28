@@ -12,7 +12,7 @@ const METRICS = [
   {
     key: 'years', value: '13+', label: 'Years Experience', sub: 'Enterprise scale · commerce · AI',
     story: [
-      ['Where', 'Flipkart, July 2015 to July 2026, after retail operations at Bharat Petroleum (2010 to 2012).'],
+      ['Where', '11 years at Flipkart, July 2015 to July 2026, after retail operations at Bharat Petroleum (2010 to 2012).'],
       ['Scope', 'Post-order experience, returns, Gross-to-Net, Trust & Safety design and marketplace policy.'],
       ['Now', 'Applying AI to operations, with working prototypes such as TrustOS and EVA.'],
     ],
