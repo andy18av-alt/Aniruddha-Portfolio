@@ -165,7 +165,7 @@ function EVAHeroMockup() {
             <div className="mt-1 text-xs text-neutral-500">Enterprise event operations · incident response · executive briefings</div>
           </div>
           <div className="rounded-full border border-emerald-400/15 bg-emerald-400/5 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-emerald-300">
-            Systems operational
+            Illustrative data
           </div>
         </div>
 

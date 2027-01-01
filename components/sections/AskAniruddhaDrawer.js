@@ -80,12 +80,12 @@ function FitCheck() {
           value={jd}
           onChange={(e) => setJd(e.target.value)}
           rows={8}
-          maxLength={12000}
+          maxLength={8000}
           placeholder="Paste the job description here…"
           className="w-full resize-y rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 text-[13px] leading-relaxed text-white placeholder-neutral-500 focus:outline-none focus:border-white/30 transition-colors"
         />
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[11px] text-neutral-500 tabular-nums">{jd.length.toLocaleString('en-IN')} / 12,000</span>
+          <span className="text-[11px] text-neutral-500 tabular-nums">{jd.length.toLocaleString('en-IN')} / 8,000</span>
           <button
             type="submit"
             disabled={jd.trim().length < 150 || state.status === 'loading'}
@@ -372,11 +372,17 @@ export default function AskAniruddhaDrawer({ isOpen, onClose, request }) {
   const openCitation = (src) => {
     if (!src) return;
     trackEvent('ask_ai_citation', { source: src.id });
+    // The résumé opens in a new tab so the chat stays where it is.
+    if (src.href.endsWith('.pdf')) {
+      window.open(src.href, '_blank', 'noopener');
+      return;
+    }
     const onHome = typeof window !== 'undefined' && window.location.pathname === '/';
     if (onHome && src.target && document.getElementById(src.target)) {
       onClose();
       window.setTimeout(() => focusSource(src), 380);
     } else {
+      if (onHome) onClose();
       window.location.href = src.href;
     }
   };

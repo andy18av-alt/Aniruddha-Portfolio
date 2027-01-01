@@ -6,7 +6,7 @@ import { Reveal, Eyebrow, trackEvent } from "./shared";
 
 // =============== SCALE METRICS ===============
 // Each tile opens to three short lines. The wording comes from the documented
-// stories in lib/knowledgeBase.js (star_frameworks) and the career facts; no new figures.
+// documented career stories; no new figures.
 // The three number tiles lead; the two word tiles ("secondary") sit in a quieter second row.
 const METRICS = [
   {
