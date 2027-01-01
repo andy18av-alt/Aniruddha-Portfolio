@@ -51,6 +51,9 @@ For each important requirement in the job description (at most ${MAX_REQUIREMENT
   - "Direct": a source states he has done this.
   - "Transferable": a source shows closely related experience; say what is related and what is not shown.
   - "Not documented": no source shows it. Say so plainly. Do not soften it.
+  A requirement to reduce, lower or improve something is "Direct" only when a source states that reduction or improvement.
+  Experience in the area with no stated result is "Transferable".
+  CTU (contact-to-units) is the customer contact rate: a requirement to lower contact rate or contacts per order is matched by it.
 - "evidence": one sentence in the third person, using only facts and figures from the one source named in "proof".
   Never join facts from two sources into a new claim.
   Never invent or round metrics, titles, dates, team sizes, budgets, geographies or employers.
