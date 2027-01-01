@@ -1,15 +1,15 @@
 import { NextResponse } from 'next/server';
-import { GoogleGenAI } from '@google/genai';
 import { sourcesForPrompt } from '@/lib/sources';
+import { ask, hasModel } from '@/lib/ai';
 
 // Grounded Ask AI.
 // The model sees only the source registry (lines already on the site) and must cite
 // each claim as [S:id]. The drawer turns those markers into chips that jump to the line.
-// Cost: one Gemini 2.5 Flash call per answer, about 4k input tokens and a few hundred
-// output tokens, so well under ₹1 per answer.
+// Cost: one model call per answer, on a free Groq model (see lib/ai.js).
 
 const MAX_TURNS = 8;
 const MAX_CHARS = 1500;
+const UNAVAILABLE = 'The AI guide is unavailable right now. His experience and case studies are on this page, or you can reach him through the contact form.';
 
 // Best-effort limit per visitor IP: 20 answers per 10 minutes per server instance.
 const WINDOW_MS = 10 * 60 * 1000;
@@ -56,64 +56,33 @@ export async function POST(req) {
     if (rateLimited(ip)) {
       return NextResponse.json({ error: 'Too many questions in a short time. Please try again in a few minutes.' }, { status: 429 });
     }
-    if (!process.env.GEMINI_API_KEY) {
-      return NextResponse.json({ error: 'The guide is not available right now.' }, { status: 503 });
+    if (!hasModel()) {
+      return NextResponse.json({ error: UNAVAILABLE }, { status: 503 });
     }
 
     const body = await req.json().catch(() => ({}));
-    const messages = (Array.isArray(body.messages) ? body.messages : [])
+    const turns = (Array.isArray(body.messages) ? body.messages : [])
       .filter((m) => m && typeof m.content === 'string' && m.content.trim())
       .slice(-MAX_TURNS)
       .map((m) => ({
-        role: m.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: m.content.slice(0, MAX_CHARS) }],
+        role: m.role === 'assistant' ? 'assistant' : 'user',
+        content: m.content.slice(0, MAX_CHARS),
       }));
-    // Gemini expects the conversation to start with a user turn.
-    while (messages.length && messages[0].role !== 'user') messages.shift();
-    if (!messages.length) {
+    // The conversation has to start with a user turn.
+    while (turns.length && turns[0].role !== 'user') turns.shift();
+    if (!turns.length) {
       return NextResponse.json({ error: 'Please ask a question.' }, { status: 400 });
     }
 
-    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-    const responseStream = await ai.models.generateContentStream({
-      model: 'gemini-2.5-flash',
-      contents: messages,
-      config: {
-        systemInstruction: SYSTEM,
-        temperature: 0.1,
-        maxOutputTokens: 700,
-        thinkingConfig: { thinkingBudget: 0 },
-      },
-    });
+    const answer = await ask({ system: SYSTEM, turns, maxTokens: 1500, temperature: 0.1, quick: true });
 
-    const encoder = new TextEncoder();
-    const readableStream = new ReadableStream({
-      async start(controller) {
-        try {
-          for await (const chunk of responseStream) {
-            const textChunk = chunk.text;
-            if (textChunk) {
-              const payload = JSON.stringify({ choices: [{ delta: { content: textChunk } }] });
-              controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
-            }
-          }
-          controller.enqueue(encoder.encode('data: [DONE]\n\n'));
-          controller.close();
-        } catch (err) {
-          controller.error(err);
-        }
-      },
-    });
-
-    return new Response(readableStream, {
-      headers: {
-        'Content-Type': 'text/event-stream',
-        'Cache-Control': 'no-cache',
-        Connection: 'keep-alive',
-      },
+    // The drawer reads OpenAI-style events. The whole answer goes in one.
+    const payload = JSON.stringify({ choices: [{ delta: { content: answer } }] });
+    return new Response(`data: ${payload}\n\ndata: [DONE]\n\n`, {
+      headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' },
     });
   } catch (error) {
-    console.error('Gemini API Error:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    console.error('Ask AI error:', error);
+    return NextResponse.json({ error: UNAVAILABLE }, { status: 503 });
   }
 }
