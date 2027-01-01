@@ -69,6 +69,8 @@ For each important requirement in the job description (at most ${MAX_REQUIREMENT
 - "evidence": one sentence in the third person, using only facts and figures that appear in the knowledge base.
   Never invent or round metrics, titles, dates, team sizes, budgets, geographies or employers.
   Never turn collaboration into ownership, or transferable experience into direct experience.
+  TrustOS and EVA are prototypes he built independently, not production systems. Call them prototypes, and never call him a founder or say he founded them.
+  A requirement whose evidence is only TrustOS or EVA is "Transferable", never "Direct", unless it asks for building prototypes.
   People leadership: he directly managed a team of 7. The seller-support footprint of about 200 people was governed, not directly managed.
   So a requirement to manage, lead or build a team larger than 7 is "Transferable", never "Direct": say he governed a ~200-person footprint and directly managed 7.
   For "Not documented", write what is missing instead of evidence.
@@ -89,6 +91,9 @@ function systemFor(jd) {
   const estimate = (full.length + jd.length) / 3.5 + MAX_TOKENS;
   return estimate > TOKEN_BUDGET ? RULES + JSON.stringify(SHORT_FACTS) : full;
 }
+
+// "Founded" overstates a prototype.
+const plainWords = (text) => String(text || '').replace(/\bfounded\b/gi, 'built').replace(/\bfounder of\b/gi, 'builder of');
 
 function clean(text, max) {
   return String(text || '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -134,12 +139,18 @@ export async function POST(req) {
     const requirements = (Array.isArray(parsed.requirements) ? parsed.requirements : [])
       .slice(0, MAX_REQUIREMENTS)
       .map((r) => {
-        const match = MATCHES.includes(r?.match) ? r.match : 'Not documented';
+        let match = MATCHES.includes(r?.match) ? r.match : 'Not documented';
+        let evidence = clean(plainWords(r?.evidence), 370);
+        // TrustOS and EVA are prototypes, whatever the model says about them.
+        if (/\b(TrustOS|EVA)\b/.test(evidence)) {
+          if (match === 'Direct' && !/prototype/i.test(r?.requirement)) match = 'Transferable';
+          if (!/prototype/i.test(evidence)) evidence = `${evidence} This work is a prototype.`;
+        }
         const proof = PROOF[r?.proof] && match !== 'Not documented' ? PROOF[r.proof] : null;
         return {
           requirement: clean(r?.requirement, 120),
           match,
-          evidence: clean(r?.evidence, 400),
+          evidence,
           proof,
         };
       })
@@ -154,7 +165,7 @@ export async function POST(req) {
 
     return NextResponse.json({
       role: clean(parsed.role, 140),
-      summary: clean(parsed.summary, 600),
+      summary: clean(plainWords(parsed.summary), 600),
       counts,
       requirements: requirements.sort((a, b) => order[a.match] - order[b.match]),
     });
