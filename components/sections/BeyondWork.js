@@ -8,15 +8,15 @@ import { Reveal, Eyebrow } from "./shared";
 const ITEMS = [
   {
     id: 'src-life-karate', label: 'Karate', title: 'Rank 1 black belt',
-    text: 'Ranked first in the Shotokan karate black belt examination. State-level silver medal, and two years teaching self-defence.',
+    text: "I topped my black belt exam. I've also won a state silver and taught self-defence for two years.",
   },
   {
-    id: 'src-life-games', label: 'Volunteering · Pune 2008', title: 'Commonwealth Youth Games',
-    text: 'Press Operations Volunteer at an international multi-sport event.',
+    id: 'src-life-games', label: 'Volunteering', title: 'Commonwealth Youth Games',
+    text: 'Press volunteer at the Commonwealth Youth Games, Pune 2008.',
   },
   {
-    id: 'src-life-robocon', label: 'Building · 2009', title: 'Robocon robots',
-    text: 'Designed and strategised three robots for Robocon 2009, an international-level robotics competition.',
+    id: 'src-life-robocon', label: 'Building', title: 'Robocon robots',
+    text: 'I designed three robots for Robocon 2009.',
   },
 ];
 
@@ -65,10 +65,10 @@ export default function BeyondWork({ hasPhoto }) {
                 />
               )}
               <div className="p-7">
-                <Label>Home</Label>
-                <Title>Father and family person</Title>
+                <Label>Family</Label>
+                <Title>At home</Title>
                 <p className="mt-3 text-[14px] text-neutral-400 leading-relaxed">
-                  Two dogs at home: a golden retriever and a Shih Tzu.
+                  Dad first. Also run by a golden retriever and a Shih Tzu.
                 </p>
               </div>
             </article>
