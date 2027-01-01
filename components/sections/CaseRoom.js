@@ -346,7 +346,7 @@ export default function CaseRoom() {
               {status === 'running' ? 'Agents working…' : status === 'done' ? 'Run again' : 'Run the investigation'}
             </button>
             <p className="text-[11px] leading-relaxed text-neutral-600">
-              Sample cases and the policy library are synthetic, written for this demo. No real seller or customer data. Runs on Gemini 2.5 Flash.
+              Sample cases and the policy library are synthetic, written for this demo. No real seller or customer data. Runs live on open AI models.
             </p>
           </div>
 
