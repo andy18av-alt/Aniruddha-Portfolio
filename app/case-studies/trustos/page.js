@@ -127,7 +127,7 @@ function CommandCenterMockup() {
           <span className="text-white">Dashboard</span><span>Investigations</span><span>Sellers</span><span>Policies</span><span>Analytics</span>
         </div>
         <div className="flex items-center gap-2 rounded-full border border-emerald-400/15 bg-emerald-400/5 px-3 py-1.5 text-[9px] text-emerald-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> All Systems Operational
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Illustrative data
         </div>
       </div>
       <div className="relative p-5 sm:p-7">
@@ -150,7 +150,7 @@ function CommandCenterMockup() {
         </div>
         <div className="mt-3 grid lg:grid-cols-3 gap-3">
           <div className="lg:col-span-2 rounded-2xl border border-white/10 bg-white/[0.025] p-5 min-h-[160px]">
-            <div className="flex items-center justify-between"><span className="text-[9px] uppercase tracking-[0.2em] text-neutral-500">Platform scale</span><span className="text-[9px] text-emerald-300">Historical footprint</span></div>
+            <div className="flex items-center justify-between"><span className="text-[9px] uppercase tracking-[0.2em] text-neutral-500">Platform scale</span><span className="text-[9px] text-emerald-300">Illustrative</span></div>
             <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
               {stats.slice(0, 4).map(([value, label]) => <div key={label}><div className="text-lg font-semibold text-white">{value}</div><div className="mt-1 text-[9px] leading-tight text-neutral-600">{label}</div></div>)}
             </div>
@@ -303,7 +303,7 @@ export default function TrustOSCaseStudy() {
 
       <TrustOSWalkthrough />
 
-      <section className="relative z-10 border-y border-white/6 bg-white/[0.015] py-8"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">{stats.map(([value, label]) => <div key={label}><div className="text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">{value}</div><div className="mt-1 text-[9px] uppercase tracking-[0.16em] leading-4 text-neutral-600">{label}</div></div>)}</div></section>
+      <section className="relative z-10 border-y border-white/6 bg-white/[0.015] py-8"><p className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 mb-5 text-[11px] text-neutral-400">Illustrative figures for the product concept, not production results.</p><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">{stats.map(([value, label]) => <div key={label}><div className="text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">{value}</div><div className="mt-1 text-[9px] uppercase tracking-[0.16em] leading-4 text-neutral-600">{label}</div></div>)}</div></section>
 
       <section className="relative z-10 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">

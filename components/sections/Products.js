@@ -10,8 +10,8 @@ export default function Products() {
     badge: 'NEW',
     title: 'EVA Command Center',
     description:
-      'An AI-powered operational decision support platform that analyzes event incidents, recommends recovery strategies and orchestrates operational workflows using Google Gemini.',
-    tags: ['AI Strategy', 'Google Gemini', 'Workflow Automation', 'Product Design'],
+      'An AI-powered operational decision support platform that analyzes event incidents, recommends recovery strategies and orchestrates operational workflows. Architected for Google Gemini; the demo runs on preset scenarios.',
+    tags: ['AI Strategy', 'Gemini-ready', 'Workflow Automation', 'Product Design'],
     buttons: [
       {
         label: 'Explore Case Study',

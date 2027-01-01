@@ -1,5 +1,5 @@
 import { SAMPLE_CASES, DEMO_POLICIES, decide, RECORDED_RUN } from '@/lib/caseRoom';
-import { ask, hasModel } from '@/lib/ai';
+import { ask, hasModel, BUSY } from '@/lib/ai';
 
 // TrustOS case room: a compact, live version of the TrustOS agent design.
 // Stages stream back as newline-delimited JSON so the page can show each agent finishing:
@@ -157,7 +157,7 @@ export async function POST(req) {
       } catch (err) {
         console.error('Case room error:', err);
         if (caseId === 'TKT-1001') return replay(RECORDED_RUN.stages, { recorded: true });
-        send({ stage: 'error', error: 'The agents could not finish this run. Please try again, or try the TKT-1001 sample.' });
+        send({ stage: 'error', error: err?.busy ? `${BUSY} The TKT-1001 sample still works.` : 'The agents could not finish this run. Please try again, or try the TKT-1001 sample.' });
         controller.close();
       }
     },
