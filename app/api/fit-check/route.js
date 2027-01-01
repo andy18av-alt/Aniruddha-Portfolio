@@ -33,9 +33,9 @@ function rateLimited(ip) {
 const MATCHES = ['Direct', 'Transferable', 'Not documented'];
 const MAX_TOKENS = 1800;
 
-// Quotes about him and contact details do not help match requirements, and leaving
+// Quotes, contact details and life outside work do not help match requirements, and leaving
 // them out keeps one check inside Groq's free limit of about 8,000 tokens a minute.
-const FACTS = SOURCES.filter((s) => !s.id.startsWith('voice-') && s.id !== 'contact')
+const FACTS = SOURCES.filter((s) => !s.id.startsWith('voice-') && !s.id.startsWith('life-') && s.id !== 'contact')
   .map((s) => `[${s.id}] ${s.text}`)
   .join('\n');
 
