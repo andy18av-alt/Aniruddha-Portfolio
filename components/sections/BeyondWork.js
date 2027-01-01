@@ -57,7 +57,7 @@ export default function BeyondWork({ hasPhoto }) {
               {hasPhoto && (
                 <Image
                   src="/beyond-family.jpg"
-                  alt="Aniruddha on a garden path with a child and two dogs, a golden retriever and a Shih Tzu"
+                  alt="Aniruddha with a child and two dogs, a golden retriever and a Shih Tzu"
                   width={800}
                   height={1000}
                   sizes="(min-width: 1024px) 480px, 100vw"
